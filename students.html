@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ዶን ቦስኮ የደህንነት እና የድጋፍ መድረክ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    if (typeof tailwind !== "undefined") {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Noto Sans Ethiopic', 'Inter', 'sans-serif'],
+              mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+            }
+          }
+        }
+      };
+    }
+  </script>
+  <style>
+    .step-panel {
+      transition: opacity 240ms ease, transform 240ms ease;
+    }
+    .step-hidden {
+      display: none;
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    .step-active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <header class="bg-blue-950 text-white shadow-sm border-b border-blue-900">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <p class="text-xs uppercase tracking-wider text-amber-300 font-semibold">
+          Don Bosco Catholic High School • Addis Ababa • ዶን ቦስኮ ት/ቤት
+        </p>
+        <h1 class="text-lg sm:text-xl font-bold tracking-tight">
+          የደህንነት እና የድጋፍ መድረክ • Safety &amp; Support Portal
+        </h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="healthDot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+        <span id="healthText" class="text-xs text-slate-200 font-medium">በመገናኘት ላይ...</span>
+        <button
+          type="button"
+          data-action="toggle-guide"
+          class="text-xs font-semibold bg-amber-400 hover:bg-amber-300 text-blue-950 px-3 py-1.5 rounded-lg transition cursor-pointer"
+        >
+          የአጠቃቀም መመሪያ
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+    <section id="amharicGuide" class="bg-white rounded-xl shadow-sm border border-blue-100 p-4 sm:p-5">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">
+            ቀላል ደረጃ በደረጃ መመሪያ • Step-by-Step Guide
+          </span>
+          <h2 class="text-sm sm:text-base font-bold text-slate-900 mt-1">
+            ይህን መድረክ እንዴት እንጠቀማለን? እያንዳንዱ ደረጃ ለምን ያስፈልጋል?
+          </h2>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button
+            type="button"
+            data-action="toggle-api"
+            class="text-xs text-slate-500 hover:text-slate-800 px-2.5 py-1 rounded-lg hover:bg-slate-100 transition cursor-pointer"
+          >
+            Backend URL
+          </button>
+          <button
+            type="button"
+            data-action="toggle-guide"
+            class="text-xs text-slate-500 hover:text-slate-800 px-2.5 py-1 rounded-lg hover:bg-slate-100 transition cursor-pointer"
+          >
+            ደብቅ / አሳይ
+          </button>
+        </div>
+      </div>
+
+      <div id="guideContent" class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs leading-relaxed">
+        <div class="rounded-xl bg-blue-50/70 border border-blue-100 p-3.5 space-y-1.5">
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-blue-950 text-white text-[11px] font-bold inline-flex items-center justify-center">1</span>
+            <span class="font-bold text-blue-950">ደረጃ 1፡ የተመሰጠረ ቶከን ይውሰዱ</span>
+          </div>
+          <p class="text-slate-700">ስምዎን እና ክፍልዎን አስገብተው <strong>ቶከን (Token)</strong> ይውሰዱ።</p>
+          <p class="text-[11px] text-blue-900 bg-white/80 rounded-lg p-2 border border-blue-100">
+            <strong>ለምን ያስፈልጋል?</strong> ስምዎ በቀጥታ በሪፖርቱ ላይ እንዳይታይ እና ማንነትዎ በሚስጥር እንዲጠበቅ ወደ ሚስጥራዊ ኮድ (Token) ይቀየራል።
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-amber-50/70 border border-amber-100 p-3.5 space-y-1.5">
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-amber-600 text-white text-[11px] font-bold inline-flex items-center justify-center">2</span>
+            <span class="font-bold text-amber-950">ደረጃ 2፡ ቶከንዎን አስገብተው ይግቡ</span>
+          </div>
+          <p class="text-slate-700">የተሰጠዎትን ቶከን በዚህ ስልክ ላይ <strong>ቅዳ (Copy)</strong> ወይም <strong>አውርድ (Download)</strong> አድርገው ያስቀምጡ።</p>
+          <p class="text-[11px] text-amber-950 bg-white/80 rounded-lg p-2 border border-amber-100">
+            <strong>ለምን ያስፈልጋል?</strong> ቶከኑ ከዚህ ስልክ ጋር ታስሮ ስለሚቀመጥ፣ ሌላ ጊዜ ሲገቡ ቶከንዎን በማስገባት በዚሁ ስልክ ብቻ ሪፖርት መላክ ይችላሉ።
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-emerald-50/70 border border-emerald-100 p-3.5 space-y-1.5">
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-emerald-700 text-white text-[11px] font-bold inline-flex items-center justify-center">3</span>
+            <span class="font-bold text-emerald-950">ደረጃ 3፡ በቶከንዎ ሪፖርት ይላኩ</span>
+          </div>
+          <p class="text-slate-700">የጉዳዩን ዓይነት፣ አጣዳፊነት እና ዝርዝር መግለጫ ሞልተው ይላኩ።</p>
+          <p class="text-[11px] text-emerald-950 bg-white/80 rounded-lg p-2 border border-emerald-100">
+            <strong>ለምን ያስፈልጋል?</strong> ሪፖርቱ ትክክለኛ ከሆነ የት/ቤቱ ተማሪ ወይም ወላጅ መሆኑን ያረጋግጣል፤ የት/ቤቱ አማካሪ ወይም ዳይሬክተር አስፈላጊውን ድጋፍ ይሰጣል።
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="apiSettingsPanel" class="hidden bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+      <div class="flex flex-col md:flex-row md:items-end gap-3">
+        <div class="flex-1">
+          <label for="apiBaseInput" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">
+            API Base URL
+          </label>
+          <input
+            id="apiBaseInput"
+            type="url"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-700"
+          />
+        </div>
+        <button
+          id="saveApiBtn"
+          type="button"
+          class="bg-blue-950 hover:bg-blue-900 text-white text-sm font-semibold px-4 py-2 rounded-lg transition cursor-pointer"
+        >
+          Save URL &amp; Check Health
+        </button>
+      </div>
+      <div id="healthBanner" class="mt-3 text-xs text-slate-600">Checking backend health...</div>
+    </section>
+
+    <nav id="publicRoleNav" class="grid grid-cols-2 gap-2 bg-white p-1.5 rounded-xl shadow-sm border border-slate-200">
+      <button
+        type="button"
+        data-tab="student"
+        class="tab-btn py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-blue-950 text-white transition cursor-pointer"
+      >
+        ተማሪ • Student
+      </button>
+      <button
+        type="button"
+        data-tab="parent"
+        class="tab-btn py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+      >
+        ወላጅ • Parent
+      </button>
+    </nav>
+
+    <div id="globalAlert" class="hidden rounded-xl border px-4 py-3 text-sm font-medium"></div>
+
+    <!-- STUDENT VIEW -->
+    <section id="tab-student" class="tab-panel space-y-6">
+      <div id="studentStepRegister" class="step-panel step-active bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-900">ገጽ 1 • የተማሪ ምዝገባ እና ቶከን ማግኛ</span>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">ስምዎን አስገብተው የተመሰጠረ ቶከን ይውሰዱ</h2>
+          </div>
+          <span id="deviceBindingBadge" class="text-xs px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-semibold">
+            ቶከን የለም
+          </span>
+        </div>
+
+        <div class="rounded-lg bg-blue-50/70 border border-blue-100 p-3 text-xs text-slate-700 space-y-1">
+          <p class="font-semibold text-blue-950">ይህ ደረጃ ለምን ያስፈልጋል?</p>
+          <p>
+            ስምዎ በሪፖርቱ ላይ በግልጽ እንዳይታይ ሲስተሙ ስምዎን ወደ <strong>የተመሰጠረ ቶከን (Encrypted Token)</strong> ይቀይረዋል። ቶከንዎ ከዚህ ስልክ ጋር ስለሚታሰር በዚህ ስልክ ብቻ ገብተው ሪፖርት መላክ ይችላሉ።
+          </p>
+        </div>
+
+        <form id="studentRegisterForm" class="space-y-3">
+          <div>
+            <label for="regFullName" class="block text-xs font-semibold text-slate-700 mb-1">
+              ሙሉ ስም (Full Name) *
+            </label>
+            <input
+              id="regFullName"
+              type="text"
+              required
+              placeholder="ለምሳሌ፡ አበበ በቀለ"
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700"
+            />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="regGradeSection" class="block text-xs font-semibold text-slate-700 mb-1">
+                ክፍል እና ሴክሽን (Grade &amp; Section)
+              </label>
+              <input
+                id="regGradeSection"
+                type="text"
+                placeholder="ለምሳሌ፡ 12A"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-blue-700"
+              />
+            </div>
+            <div>
+              <label for="regStudentCode" class="block text-xs font-semibold text-slate-700 mb-1">
+                የተማሪ መለያ (Optional ID)
+              </label>
+              <input
+                id="regStudentCode"
+                type="text"
+                placeholder="Optional"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-blue-700"
+              />
+            </div>
+          </div>
+          <input id="studentDeviceIdInput" type="hidden" />
+          <button
+            type="submit"
+            class="w-full bg-blue-950 hover:bg-blue-900 text-white font-semibold text-sm py-2.5 rounded-lg transition cursor-pointer"
+          >
+            ቀጣይ፡ የተመሰጠረ ቶከን ውሰድ • Generate Token
+          </button>
+        </form>
+      </div>
+
+      <div id="studentStepToken" class="step-panel step-hidden bg-white rounded-xl shadow-sm border border-amber-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">ገጽ 2 • የተመሰጠረ ቶከን እና የስልክ ማረጋገጫ</span>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">የተሰጠዎትን ቶከን በማስገባት ወደ ሪፖርት ይግቡ</h2>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 font-semibold">
+            በዚህ ስልክ ታስሯል • Bound
+          </span>
+        </div>
+
+        <div class="rounded-lg bg-amber-50/80 border border-amber-200 p-3 text-xs text-amber-950 space-y-1">
+          <p class="font-bold">ይህ ደረጃ ለምን ያስፈልጋል?</p>
+          <p>
+            ምዝገባዎን ሲጨርሱ የተመሰጠረ ቶከን ተሰጥቶዎታል። ከዚህ በኋላ በዚህ ስልክ ላይ ወደ ሪፖርት ለመግባት የታሰረውን ቶከንዎን ማስገባት አለብዎት። ቶከንዎን ያስቀምጡ (Copy ወይም Download)።
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-700">የተሰጠዎት የተመሰጠረ ቶከን (Your Issued Encrypted Token)</span>
+            <div class="flex items-center gap-3">
+              <button
+                id="copyStudentTokenBtn"
+                type="button"
+                class="text-xs text-blue-900 hover:underline font-semibold cursor-pointer"
+              >
+                ቅዳ • Copy
+              </button>
+              <button
+                id="downloadStudentTokenBtn"
+                type="button"
+                class="text-xs text-emerald-800 hover:underline font-semibold cursor-pointer"
+              >
+                አውርድ • Download
+              </button>
+              <button
+                id="clearDeviceBtn"
+                type="button"
+                class="text-xs text-red-700 hover:underline font-semibold cursor-pointer"
+              >
+                አዲስ ምዝገባ • Reset
+              </button>
+            </div>
+          </div>
+          <textarea
+            id="studentTokenInput"
+            rows="3"
+            readonly
+            class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-mono text-slate-800"
+          ></textarea>
+        </div>
+
+        <form id="studentTokenGateForm" class="space-y-3 pt-2 border-t border-slate-100">
+          <div>
+            <label for="studentUnlockTokenInput" class="block text-xs font-semibold text-slate-700 mb-1">
+              ወደ ሪፖርት ገጽ ለመግባት የተማሪ ቶከንዎን ያስገቡ (Enter Your Bound Token) *
+            </label>
+            <textarea
+              id="studentUnlockTokenInput"
+              rows="2"
+              required
+              placeholder="Paste your bound student token here to enter..."
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-700"
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm py-2.5 rounded-lg transition cursor-pointer"
+          >
+            ቶከን አረጋግጥ እና ወደ ሪፖርት ግባ • Enter Report Page
+          </button>
+        </form>
+      </div>
+
+      <div id="studentStepReport" class="step-panel step-hidden bg-white rounded-xl shadow-sm border border-emerald-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">ገጽ 3 • በቶከን ሪፖርት ማቅረብ</span>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">የተማሪ ሪፖርት ይላኩ • Submit Student Report</h2>
+          </div>
+          <button
+            id="studentBackToTokenBtn"
+            type="button"
+            class="text-xs font-semibold text-blue-900 hover:underline cursor-pointer"
+          >
+            ← ወደ ቶከን ገጽ ተመለስ
+          </button>
+        </div>
+
+        <form id="studentReportForm" class="space-y-3">
+          <div>
+            <label for="studentReportToken" class="block text-xs font-semibold text-slate-700 mb-1">
+              የተረጋገጠ የተማሪ ቶከን (Verified Bound Token) *
+            </label>
+            <textarea
+              id="studentReportToken"
+              rows="2"
+              required
+              readonly
+              class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-mono text-slate-800"
+            ></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="studentCategory" class="block text-xs font-semibold text-slate-700 mb-1">
+                የጉዳዩ አይነት (Category)
+              </label>
+              <select
+                id="studentCategory"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-700"
+              >
+                <option value="BULLYING">BULLYING • ጉልበት ማባዛት</option>
+                <option value="DRUGS">DRUGS • አደንዛዥ እጽ / ሱስ</option>
+                <option value="SAFETY">SAFETY • የደህንነት ስጋት</option>
+                <option value="HELP">HELP • እርዳታ / ምክር</option>
+              </select>
+            </div>
+            <div>
+              <label for="studentUrgency" class="block text-xs font-semibold text-slate-700 mb-1">
+                የአጣዳፊነት ደረጃ (Urgency)
+              </label>
+              <select
+                id="studentUrgency"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-700"
+              >
+                <option value="LOW">LOW • ዝቅተኛ</option>
+                <option value="NORMAL" selected>NORMAL • መደበኛ</option>
+                <option value="HIGH">HIGH • አስቸኳይ</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="rounded-lg bg-slate-50 border border-slate-200 p-3 space-y-2">
+            <label class="flex items-center gap-2 text-xs font-semibold text-slate-800 cursor-pointer">
+              <input id="studentNeedsCounseling" type="checkbox" class="rounded border-slate-300" />
+              <span>የምክር አገልግሎት ወይም የአማካሪ እገዛ ያስፈልገኛል (Need Counselor Support)</span>
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <select
+                id="studentContactMethod"
+                class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white"
+              >
+                <option value="">ከአማካሪ ጋር የምመርጠው መንገድ...</option>
+                <option value="IN_PERSON_COUNSELING">በት/ቤት በአካል ማማከር (In-Person)</option>
+                <option value="PHONE_CALL">በስልክ መነጋገር (Phone Call)</option>
+                <option value="FOLLOW_UP_NOTE">በመልዕክት / ክትትል (Follow-Up)</option>
+              </select>
+              <input
+                id="studentContactDetail"
+                type="text"
+                placeholder="ስልክ ወይም የሚመች ሰዓት (Optional)"
+                class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="studentDetails" class="block text-xs font-semibold text-slate-700 mb-1">
+              ዝርዝር መግለጫ (Details) *
+            </label>
+            <textarea
+              id="studentDetails"
+              rows="4"
+              required
+              placeholder="የተፈጠረውን ነገር፣ ቦታውን ወይም የሚያስፈልግዎትን እገዛ በግልጽ ይጻፉ..."
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm py-2.5 rounded-lg transition cursor-pointer"
+          >
+            ሪፖርቱን ላክ • Submit Student Report
+          </button>
+        </form>
+
+        <div id="studentReceipt" class="hidden rounded-lg bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-950"></div>
+      </div>
+    </section>
+
+    <!-- PARENT VIEW -->
+    <section id="tab-parent" class="tab-panel hidden space-y-6">
+      <div id="parentStepRegister" class="step-panel step-active bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-900">ገጽ 1 • የወላጅ ምዝገባ እና ቶከን ማግኛ</span>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">የወላጅ ቶከን ማግኛ • Get Parent Token</h2>
+          </div>
+          <span id="parentTokenBadge" class="text-xs px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-semibold">
+            ቶከን የለም
+          </span>
+        </div>
+
+        <form id="parentTokenForm" class="space-y-3">
+          <div>
+            <label for="parentName" class="block text-xs font-semibold text-slate-700 mb-1">
+              የወላጅ / አሳዳጊ ሙሉ ስም (Full Name) *
+            </label>
+            <input
+              id="parentName"
+              type="text"
+              required
+              placeholder="ለምሳሌ፡ አቶ / ወ/ሮ ሰላማዊት ታደሰ"
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="parentGradeSection" class="block text-xs font-semibold text-slate-700 mb-1">
+                የተማሪው ክፍል / ሴክሽን (Optional)
+              </label>
+              <input
+                id="parentGradeSection"
+                type="text"
+                placeholder="ለምሳሌ፡ 10B"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-blue-700"
+              />
+            </div>
+            <div>
+              <label for="parentContact" class="block text-xs font-semibold text-slate-700 mb-1">
+                ስልክ ወይም ኢሜይል (Optional)
+              </label>
+              <input
+                id="parentContact"
+                type="text"
+                placeholder="ለምሳሌ፡ +251 9..."
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700"
+              />
+            </div>
+          </div>
+
+          <input id="parentDeviceId" type="hidden" />
+          <button
+            type="submit"
+            class="w-full bg-blue-950 hover:bg-blue-900 text-white font-semibold text-sm py-2.5 rounded-lg transition cursor-pointer"
+          >
+            ቀጣይ፡ የወላጅ ቶከን ውሰድ • Generate Parent Token
+          </button>
+        </form>
+      </div>
+
+      <div id="parentStepToken" class="step-panel step-hidden bg-white rounded-xl shadow-sm border border-amber-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">ገጽ 2 • የወላጅ ቶከን እና የስልክ ማረጋገጫ</span>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">የወላጅ ቶከንዎን በማስገባት ወደ ጥቆማ ይግቡ</h2>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 font-semibold">
+            በዚህ ስልክ ታስሯል • Bound
+          </span>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-700">የተሰጠዎት የወላጅ ቶከን (Issued Parent Token)</span>
+            <div class="flex items-center gap-3">
+              <button
+                id="copyParentTokenBtn"
+                type="button"
+                class="text-xs text-blue-900 hover:underline font-semibold cursor-pointer"
+              >
+                ቅዳ • Copy
+              </button>
+              <button
+                id="downloadParentTokenBtn"
+                type="button"
+                class="text-xs text-emerald-800 hover:underline font-semibold cursor-pointer"
+              >
+                አውርድ • Download
+              </button>
+              <button
+                id="clearParentTokenBtn"
+                type="button"
+                class="text-xs text-red-700 hover:underline font-semibold cursor-pointer"
+              >
+                አዲስ ምዝገባ • Reset
+              </button>
+            </div>
+          </div>
+          <textarea
+            id="parentIssuedToken"
+            rows="3"
+            readonly
+            class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-mono text-slate-800"
+          ></textarea>
+        </div>
+
+        <form id="parentTokenGateForm" class="space-y-3 pt-2 border-t border-slate-100">
+          <div>
+            <label for="parentUnlockTokenInput" class="block text-xs font-semibold text-slate-700 mb-1">
+              ወደ ጥቆማ ገጽ ለመግባት የወላጅ ቶከንዎን ያስገቡ (Enter Bound Parent Token) *
+            </label>
+            <textarea
+              id="parentUnlockTokenInput"
+              rows="2"
+              required
+              placeholder="Paste your bound parent token here to enter..."
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-700"
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm py-2.5 rounded-lg transition cursor-pointer"
+          >
+            ቶከን አረጋግጥ እና ወደ ጥቆማ ግባ • Enter Concern Page
+          </button>
+        </form>
+      </div>
+
+      <div id="parentStepReport" class="step-panel step-hidden bg-white rounded-xl shadow-sm border border-emerald-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">ገጽ 3 • በወላጅ ቶከን ጥቆማ ማስገባት</span>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">የወላጅ ጥቆማ እና የምክር ድጋፍ ጥያቄ</h2>
+          </div>
+          <button
+            id="parentBackToTokenBtn"
+            type="button"
+            class="text-xs font-semibold text-blue-900 hover:underline cursor-pointer"
+          >
+            ← ወደ ቶከን ገጽ ተመለስ
+          </button>
+        </div>
+
+        <form id="parentReportForm" class="space-y-3">
+          <div>
+            <label for="parentReportToken" class="block text-xs font-semibold text-slate-700 mb-1">
+              የተረጋገጠ የወላጅ ቶከን (Verified Bound Token) *
+            </label>
+            <textarea
+              id="parentReportToken"
+              rows="2"
+              required
+              readonly
+              class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-mono text-slate-800"
+            ></textarea>
+          </div>
+
+          <div class="rounded-lg bg-blue-50/60 border border-blue-100 p-3 space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="parentChildName" class="block text-xs font-semibold text-slate-700 mb-1">
+                  የልጅዎ ስም (Child's Name)
+                </label>
+                <input
+                  id="parentChildName"
+                  type="text"
+                  placeholder="ለምሳሌ፡ ዳዊት አበበ"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700"
+                />
+              </div>
+              <div>
+                <label for="parentChildVisibility" class="block text-xs font-semibold text-slate-700 mb-1">
+                  የልጅዎ ስም ይታይ? (Child Name Visibility)
+                </label>
+                <select
+                  id="parentChildVisibility"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700"
+                >
+                  <option value="HIDE">በሚስጥር ይቆይ • Keep Hidden (Default)</option>
+                  <option value="SHOW">ስሙ ይታይ • Show Child's Name</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="parentCategory" class="block text-xs font-semibold text-slate-700 mb-1">
+                ምድብ (Category)
+              </label>
+              <select
+                id="parentCategory"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-700"
+              >
+                <option value="PARENT_CONCERN" selected>PARENT_CONCERN • የወላጅ ጥቆማ</option>
+                <option value="BULLYING">BULLYING • ጉልበት ማባዛት</option>
+                <option value="DRUGS">DRUGS • አደንዛዥ እጽ / ሱስ</option>
+                <option value="SAFETY">SAFETY • የደህንነት ስጋት</option>
+                <option value="HELP">HELP • እርዳታ / ምክር</option>
+              </select>
+            </div>
+            <div>
+              <label for="parentUrgency" class="block text-xs font-semibold text-slate-700 mb-1">
+                አጣዳፊነት (Urgency)
+              </label>
+              <select
+                id="parentUrgency"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-700"
+              >
+                <option value="LOW">LOW • ዝቅተኛ</option>
+                <option value="NORMAL" selected>NORMAL • መደበኛ</option>
+                <option value="HIGH">HIGH • አስቸኳይ</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="rounded-lg bg-amber-50/70 border border-amber-200 p-3 space-y-2.5">
+            <label class="flex items-center gap-2 text-xs font-bold text-amber-950 cursor-pointer">
+              <input id="parentChildNeedsHelp" type="checkbox" checked class="rounded border-amber-400" />
+              <span>ልጄ የምክር አገልግሎት ወይም እገዛ ያስፈልገዋል (My Child Needs Counseling / Help)</span>
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="parentCounselorMethod" class="block text-[11px] font-semibold text-slate-700 mb-1">
+                  ከአማካሪ (Counselor) ጋር ለመነጋገር የተሻለው መንገድ
+                </label>
+                <select
+                  id="parentCounselorMethod"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs"
+                >
+                  <option value="IN_PERSON_MEETING" selected>በት/ቤት በአካል ማማከር (Best for Counseling)</option>
+                  <option value="PHONE_CALL">በስልክ መነጋገር (Direct Phone Call)</option>
+                  <option value="PARENT_STUDENT_SESSION">ወላጅ + ተማሪ + አማካሪ ውይይት (Joint Session)</option>
+                </select>
+              </div>
+              <div>
+                <label for="parentCounselorDetail" class="block text-[11px] font-semibold text-slate-700 mb-1">
+                  ስልክ ወይም የሚመችዎት ቀን/ሰዓት
+                </label>
+                <input
+                  id="parentCounselorDetail"
+                  type="text"
+                  placeholder="ለምሳሌ፡ +251 9... / ረቡዕ ከሰዓት"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="parentDetails" class="block text-xs font-semibold text-slate-700 mb-1">
+              የጥቆማ እና የድጋፍ ዝርዝር (Details) *
+            </label>
+            <textarea
+              id="parentDetails"
+              rows="4"
+              required
+              placeholder="ልጅዎ የሚፈልገውን እገዛ ወይም ስጋትዎን በግልጽ ይጻፉ..."
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm py-2.5 rounded-lg transition cursor-pointer"
+          >
+            የወላጅ ሪፖርት ላክ • Submit Parent Report
+          </button>
+        </form>
+
+        <div id="parentReceipt" class="hidden rounded-lg bg-blue-50 border border-blue-200 p-3 text-xs text-blue-950"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const DEFAULT_API_BASE = "https://donbosco-safety-backend.vercel.app";
+    const STORAGE_KEYS = {
+      apiBase: "dbhs_api_base",
+      studentToken: "dbhs_student_token",
+      deviceId: "dbhs_device_binding_id",
+      parentToken: "dbhs_parent_token",
+      parentDeviceId: "dbhs_parent_device_id"
+    };
+
+    function toggleGuide() {
+      const content = document.getElementById("guideContent");
+      if (content) content.classList.toggle("hidden");
+    }
+
+    function toggleApiSettings() {
+      const panel = document.getElementById("apiSettingsPanel");
+      if (panel) panel.classList.toggle("hidden");
+    }
+
+    function getApiBase() {
+      const saved = (localStorage.getItem(STORAGE_KEYS.apiBase) || DEFAULT_API_BASE).trim().replace(/\/+$/, "");
+      return saved || DEFAULT_API_BASE;
+    }
+
+    function setApiBase(url) {
+      const clean = (url || "").trim().replace(/\/+$/, "") || DEFAULT_API_BASE;
+      localStorage.setItem(STORAGE_KEYS.apiBase, clean);
+      const input = document.getElementById("apiBaseInput");
+      if (input) input.value = clean;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showAlert(message, type = "info") {
+      const el = document.getElementById("globalAlert");
+      if (!el) return;
+      const styles = {
+        info: "bg-blue-50 border-blue-200 text-blue-950",
+        success: "bg-emerald-50 border-emerald-200 text-emerald-950",
+        error: "bg-red-50 border-red-200 text-red-950"
+      };
+      el.className = `rounded-xl border px-4 py-3 text-sm font-medium ${styles[type] || styles.info}`;
+      el.textContent = message;
+      el.classList.remove("hidden");
+    }
+
+    async function apiRequest(path, options = {}) {
+      const base = getApiBase();
+      const res = await fetch(`${base}${path}`, {
+        ...options,
+        headers: {
+          "Content-Type": "application/json",
+          ...(options.headers || {})
+        }
+      });
+      const text = await res.text();
+      const trimmed = (text || "").trim();
+      let data = {};
+      if (trimmed) {
+        if (trimmed.startsWith("<")) {
+          data = { detail: `Unexpected HTML response (HTTP ${res.status})` };
+        } else {
+          try {
+            data = JSON.parse(trimmed);
+          } catch {
+            data = { detail: trimmed || `HTTP ${res.status}` };
+          }
+        }
+      }
+      if (!res.ok) {
+        throw new Error(data.detail || `Request failed with status ${res.status}`);
+      }
+      return data;
+    }
+
+    async function checkHealth() {
+      const banner = document.getElementById("healthBanner");
+      const dot = document.getElementById("healthDot");
+      const text = document.getElementById("healthText");
+      try {
+        const data = await apiRequest("/health", { method: "GET", headers: {} });
+        if (banner) {
+          banner.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-emerald-600 mr-1.5"></span>Connected • status: <strong>${escapeHtml(data.status)}</strong> • database_connected: <strong>${escapeHtml(data.database_connected)}</strong>`;
+        }
+        if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400";
+        if (text) text.textContent = "Online • ዝግጁ";
+      } catch (err) {
+        if (banner) {
+          banner.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-red-600 mr-1.5"></span>Backend check failed: <span class="text-red-700">${escapeHtml(err.message)}</span>`;
+        }
+        if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-red-400";
+        if (text) text.textContent = "Offline";
+      }
+    }
+
+    function getOrCreateId(storageKey) {
+      let id = localStorage.getItem(storageKey);
+      if (!id) {
+        id = crypto.randomUUID ? crypto.randomUUID() : `dev-${Math.random().toString(36).slice(2)}-${Date.now()}`;
+        localStorage.setItem(storageKey, id);
+      }
+      return id;
+    }
+
+    function setStepVisibility(stepId, visible) {
+      const el = document.getElementById(stepId);
+      if (!el) return;
+      if (visible) {
+        el.classList.remove("hidden", "step-hidden");
+        el.classList.add("step-panel", "step-active");
+      } else {
+        el.classList.remove("step-active");
+        el.classList.add("step-panel", "step-hidden");
+      }
+    }
+
+    function showStudentStep(stepName) {
+      setStepVisibility("studentStepRegister", stepName === "register");
+      setStepVisibility("studentStepToken", stepName === "token");
+      setStepVisibility("studentStepReport", stepName === "report");
+    }
+
+    function showParentStep(stepName) {
+      setStepVisibility("parentStepRegister", stepName === "register");
+      setStepVisibility("parentStepToken", stepName === "token");
+      setStepVisibility("parentStepReport", stepName === "report");
+    }
+
+    function restoreInitialPages() {
+      const stuToken = (localStorage.getItem(STORAGE_KEYS.studentToken) || "").trim();
+      const parToken = (localStorage.getItem(STORAGE_KEYS.parentToken) || "").trim();
+
+      if (stuToken) {
+        const gateInput = document.getElementById("studentUnlockTokenInput");
+        if (gateInput && !gateInput.value) gateInput.value = stuToken;
+        showStudentStep("token");
+      } else {
+        showStudentStep("register");
+      }
+
+      if (parToken) {
+        const parGateInput = document.getElementById("parentUnlockTokenInput");
+        if (parGateInput && !parGateInput.value) parGateInput.value = parToken;
+        showParentStep("token");
+      } else {
+        showParentStep("register");
+      }
+    }
+
+    function syncStudentFields() {
+      const stuToken = localStorage.getItem(STORAGE_KEYS.studentToken) || "";
+      const parToken = localStorage.getItem(STORAGE_KEYS.parentToken) || "";
+      const stuDeviceId = getOrCreateId(STORAGE_KEYS.deviceId);
+      const parDeviceId = getOrCreateId(STORAGE_KEYS.parentDeviceId);
+
+      const map = [
+        ["studentTokenInput", stuToken],
+        ["studentDeviceIdInput", stuDeviceId],
+        ["studentReportToken", stuToken],
+        ["parentIssuedToken", parToken],
+        ["parentDeviceId", parDeviceId],
+        ["parentReportToken", parToken]
+      ];
+      map.forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      });
+
+      const stuBadge = document.getElementById("deviceBindingBadge");
+      if (stuBadge) {
+        stuBadge.textContent = stuToken ? "ቶከን ተሰጥቷል • Bound" : "ቶከን የለም";
+        stuBadge.className = stuToken
+          ? "text-xs px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 font-semibold"
+          : "text-xs px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-semibold";
+      }
+
+      const parBadge = document.getElementById("parentTokenBadge");
+      if (parBadge) {
+        parBadge.textContent = parToken ? "ቶከን ተሰጥቷል • Bound" : "ቶከን የለም";
+        parBadge.className = parToken
+          ? "text-xs px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 font-semibold"
+          : "text-xs px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-semibold";
+      }
+    }
+
+    function copyTextValue(val, successMsg) {
+      if (!val) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).catch(() => {});
+      }
+      showAlert(successMsg, "info");
+    }
+
+    function downloadTokenFile(filename, token, deviceId) {
+      if (!token) return;
+      const content = `Don Bosco Safety Token\nDevice Binding ID: ${deviceId}\nToken: ${token}\n`;
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showAlert(`Downloaded ${filename}.`, "success");
+    }
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+      const action = btn.dataset.action;
+      if (action === "toggle-guide") toggleGuide();
+      if (action === "toggle-api") toggleApiSettings();
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          const isSelected = b.dataset.tab === target;
+          b.className = isSelected
+            ? "tab-btn py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-blue-950 text-white transition cursor-pointer"
+            : "tab-btn py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer";
+        });
+        document.querySelectorAll(".tab-panel").forEach((panel) => panel.classList.add("hidden"));
+        const activePanel = document.getElementById(`tab-${target}`);
+        if (activePanel) activePanel.classList.remove("hidden");
+      });
+    });
+
+    document.getElementById("saveApiBtn")?.addEventListener("click", () => {
+      setApiBase(document.getElementById("apiBaseInput")?.value || "");
+      checkHealth();
+    });
+
+    document.getElementById("studentRegisterForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const deviceId = (document.getElementById("studentDeviceIdInput")?.value || "").trim();
+      try {
+        const data = await apiRequest("/api/register", {
+          method: "POST",
+          body: JSON.stringify({
+            role: "STUDENT",
+            full_name: (document.getElementById("regFullName")?.value || "").trim(),
+            grade_section: (document.getElementById("regGradeSection")?.value || "").trim() || null,
+            student_code: (document.getElementById("regStudentCode")?.value || "").trim() || null,
+            device_binding_id: deviceId || null
+          })
+        });
+        localStorage.setItem(STORAGE_KEYS.studentToken, data.token);
+        localStorage.setItem(STORAGE_KEYS.deviceId, data.device_binding_id);
+        syncStudentFields();
+        const gateInput = document.getElementById("studentUnlockTokenInput");
+        if (gateInput) gateInput.value = data.token;
+        showStudentStep("token");
+        showAlert("የተማሪ የተመሰጠረ ቶከን ተሰጥቷል። ይህ ቶከን ከዚህ ስልክ ጋር ታስሯል፤ ወደ ሪፖርት ለመግባት ቶከንዎን ያስገቡ።", "success");
+      } catch (err) {
+        showAlert(err.message, "error");
+      }
+    });
+
+    document.getElementById("studentTokenGateForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entered = (document.getElementById("studentUnlockTokenInput")?.value || "").trim();
+      const saved = (localStorage.getItem(STORAGE_KEYS.studentToken) || "").trim();
+      if (!entered || !saved || entered !== saved) {
+        showAlert("ይህ ቶከን ከዚህ ስልክ ጋር የታሰረው ትክክለኛ ቶከን አይደለም። የራስዎን ቶከን ያስገቡ።", "error");
+        return;
+      }
+      const repTok = document.getElementById("studentReportToken");
+      if (repTok) repTok.value = entered;
+      showStudentStep("report");
+      showAlert("ቶከን ተረጋግጧል። አሁን ሪፖርት መላክ ይችላሉ።", "success");
+    });
+
+    document.getElementById("studentBackToTokenBtn")?.addEventListener("click", () => showStudentStep("token"));
+    document.getElementById("copyStudentTokenBtn")?.addEventListener("click", () => {
+      copyTextValue((document.getElementById("studentTokenInput")?.value || "").trim(), "የተማሪ ቶከን ተቀድቷል።");
+    });
+    document.getElementById("downloadStudentTokenBtn")?.addEventListener("click", () => {
+      downloadTokenFile(
+        "donbosco-student-token.txt",
+        (document.getElementById("studentTokenInput")?.value || "").trim(),
+        localStorage.getItem(STORAGE_KEYS.deviceId) || ""
+      );
+    });
+
+    document.getElementById("clearDeviceBtn")?.addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEYS.studentToken);
+      syncStudentFields();
+      showStudentStep("register");
+      showAlert("Cleared saved student token from this browser.", "info");
+    });
+
+    document.getElementById("studentReportForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const token = (document.getElementById("studentReportToken")?.value || "").trim();
+      const savedToken = (localStorage.getItem(STORAGE_KEYS.studentToken) || "").trim();
+      const deviceId = (document.getElementById("studentDeviceIdInput")?.value || "").trim();
+      if (!token) {
+        showAlert("መጀመሪያ የተማሪ ቶከን ያግኙ ወይም ያስገቡ።", "error");
+        return;
+      }
+      if (savedToken && token !== savedToken) {
+        showAlert("በዚህ ስልክ የተመዘገበው ቶከን ብቻ መጠቀም ይቻላል።", "error");
+        return;
+      }
+      try {
+        const data = await apiRequest("/api/reports/submit", {
+          method: "POST",
+          body: JSON.stringify({
+            token,
+            device_binding_id: deviceId,
+            category: document.getElementById("studentCategory")?.value || "HELP",
+            urgency: document.getElementById("studentUrgency")?.value || "NORMAL",
+            needs_counseling: Boolean(document.getElementById("studentNeedsCounseling")?.checked),
+            counselor_contact_method: document.getElementById("studentContactMethod")?.value || null,
+            counselor_contact_detail: (document.getElementById("studentContactDetail")?.value || "").trim() || null,
+            details: (document.getElementById("studentDetails")?.value || "").trim()
+          })
+        });
+        document.getElementById("studentDetails").value = "";
+        const receipt = document.getElementById("studentReceipt");
+        receipt.innerHTML = `<strong>Submitted • ሪፖርት ተልኳል!</strong> Case Code: <span class="font-mono font-bold">${escapeHtml(data.report.case_code)}</span> • Category: <strong>${escapeHtml(data.report.category)}</strong> • Urgency: <strong>${escapeHtml(data.report.urgency)}</strong> • Status: <strong>${escapeHtml(data.report.status)}</strong>`;
+        receipt.classList.remove("hidden");
+        showAlert(`Student report submitted. Case Code: ${data.report.case_code}`, "success");
+      } catch (err) {
+        showAlert(err.message, "error");
+      }
+    });
+
+    document.getElementById("parentTokenForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const deviceId = (document.getElementById("parentDeviceId")?.value || "").trim();
+      try {
+        const data = await apiRequest("/api/register", {
+          method: "POST",
+          body: JSON.stringify({
+            role: "PARENT",
+            full_name: (document.getElementById("parentName")?.value || "").trim(),
+            grade_section: (document.getElementById("parentGradeSection")?.value || "").trim() || null,
+            contact_info: (document.getElementById("parentContact")?.value || "").trim() || null,
+            device_binding_id: deviceId || null
+          })
+        });
+        localStorage.setItem(STORAGE_KEYS.parentToken, data.token);
+        localStorage.setItem(STORAGE_KEYS.parentDeviceId, data.device_binding_id);
+        syncStudentFields();
+        const parGate = document.getElementById("parentUnlockTokenInput");
+        if (parGate) parGate.value = data.token;
+        showParentStep("token");
+        showAlert("የወላጅ የተመሰጠረ ቶከን ተሰጥቷል። ይህ ቶከን ከዚህ ስልክ ጋር ታስሯል፤ ወደ ጥቆማ ለመግባት ቶከንዎን ያስገቡ።", "success");
+      } catch (err) {
+        showAlert(err.message, "error");
+      }
+    });
+
+    document.getElementById("parentTokenGateForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entered = (document.getElementById("parentUnlockTokenInput")?.value || "").trim();
+      const saved = (localStorage.getItem(STORAGE_KEYS.parentToken) || "").trim();
+      if (!entered || !saved || entered !== saved) {
+        showAlert("ይህ የወላጅ ቶከን ከዚህ ስልክ ጋር የታሰረው ትክክለኛ ቶከን አይደለም።", "error");
+        return;
+      }
+      document.getElementById("parentReportToken").value = entered;
+      showParentStep("report");
+      showAlert("የወላጅ ቶከን ተረጋግጧል። አሁን ጥቆማ መላክ ይችላሉ።", "success");
+    });
+
+    document.getElementById("parentBackToTokenBtn")?.addEventListener("click", () => showParentStep("token"));
+    document.getElementById("copyParentTokenBtn")?.addEventListener("click", () => {
+      copyTextValue((document.getElementById("parentIssuedToken")?.value || "").trim(), "የወላጅ ቶከን ተቀድቷል።");
+    });
+    document.getElementById("downloadParentTokenBtn")?.addEventListener("click", () => {
+      downloadTokenFile(
+        "donbosco-parent-token.txt",
+        (document.getElementById("parentIssuedToken")?.value || "").trim(),
+        localStorage.getItem(STORAGE_KEYS.parentDeviceId) || ""
+      );
+    });
+
+    document.getElementById("clearParentTokenBtn")?.addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEYS.parentToken);
+      syncStudentFields();
+      showParentStep("register");
+      showAlert("Cleared saved parent token from this browser.", "info");
+    });
+
+    document.getElementById("parentReportForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const token = (document.getElementById("parentReportToken")?.value || "").trim();
+      const savedToken = (localStorage.getItem(STORAGE_KEYS.parentToken) || "").trim();
+      const deviceId = (document.getElementById("parentDeviceId")?.value || "").trim();
+      if (!token) {
+        showAlert("መጀመሪያ የወላጅ ቶከን ያግኙ ወይም ያስገቡ።", "error");
+        return;
+      }
+      if (savedToken && token !== savedToken) {
+        showAlert("በዚህ ስልክ የተመዘገበው የወላጅ ቶከን ብቻ መጠቀም ይቻላል።", "error");
+        return;
+      }
+      const showChild = (document.getElementById("parentChildVisibility")?.value || "HIDE") === "SHOW";
+      try {
+        const data = await apiRequest("/api/reports/submit", {
+          method: "POST",
+          body: JSON.stringify({
+            token,
+            device_binding_id: deviceId,
+            category: document.getElementById("parentCategory")?.value || "PARENT_CONCERN",
+            urgency: document.getElementById("parentUrgency")?.value || "NORMAL",
+            child_name: (document.getElementById("parentChildName")?.value || "").trim() || null,
+            show_child_name: showChild,
+            needs_counseling: Boolean(document.getElementById("parentChildNeedsHelp")?.checked),
+            counselor_contact_method: document.getElementById("parentCounselorMethod")?.value || null,
+            counselor_contact_detail: (document.getElementById("parentCounselorDetail")?.value || "").trim() || null,
+            details: (document.getElementById("parentDetails")?.value || "").trim(),
+            linked_grade_section: (document.getElementById("parentGradeSection")?.value || "").trim() || null
+          })
+        });
+        document.getElementById("parentDetails").value = "";
+        const receipt = document.getElementById("parentReceipt");
+        receipt.innerHTML = `<strong>Concern Received • ጥቆማ ተቀባይነት አግኝቷል!</strong> Case Code: <span class="font-mono font-bold">${escapeHtml(data.report.case_code)}</span> • Status: <strong>${escapeHtml(data.report.status)}</strong>`;
+        receipt.classList.remove("hidden");
+        showAlert(`Parent report submitted. Case Code: ${data.report.case_code}`, "success");
+      } catch (err) {
+        showAlert(err.message, "error");
+      }
+    });
+
+    setApiBase(getApiBase());
+    syncStudentFields();
+    restoreInitialPages();
+    checkHealth();
+  </script>
+</body>
+</html>
