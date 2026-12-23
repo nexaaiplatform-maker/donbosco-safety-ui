@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reviewer Logs Console • Don Bosco Safety</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <header class="bg-slate-900 text-white border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <p class="text-xs uppercase tracking-wider text-amber-300 font-semibold">Don Bosco Catholic High School • Reviewer Console</p>
+        <h1 class="text-lg sm:text-xl font-bold">Audit Logs, Quarantine, Draft AI &amp; Token Registry</h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="healthDot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+        <span id="healthText" class="text-xs text-slate-200">Checking...</span>
+        <button id="toggleApiBtn" type="button" class="text-xs bg-slate-800 border border-slate-700 px-2.5 py-1 rounded-lg cursor-pointer">Backend URL</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+    <section id="apiPanel" class="hidden bg-white rounded-xl border border-slate-200 p-4 flex flex-col sm:flex-row gap-3">
+      <input id="apiBaseInput" type="url" class="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono" />
+      <button id="saveApiBtn" type="button" class="bg-slate-900 text-white text-xs font-semibold px-4 py-2 rounded-lg cursor-pointer">Save &amp; Check</button>
+    </section>
+
+    <div id="globalAlert" class="hidden rounded-xl border px-4 py-3 text-sm font-medium"></div>
+
+    <section class="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-bold">Staff Authentication</h2>
+          <p class="text-xs text-slate-600">Unlock with Director or Counselor password (sends only the matching role header).</p>
+        </div>
+        <span id="logsAuthBadge" class="text-xs px-2.5 py-1 rounded-full bg-slate-200 text-slate-800 font-semibold">Locked</span>
+      </div>
+      <form id="logsLoginForm" class="flex flex-col sm:flex-row gap-3">
+        <select id="logsRoleSelect" class="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+          <option value="DIRECTOR">DIRECTOR</option>
+          <option value="COUNSELOR">COUNSELOR</option>
+        </select>
+        <input id="logsPasswordInput" type="password" required placeholder="Staff password" class="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+        <button type="submit" class="bg-blue-950 text-white text-sm font-semibold px-5 py-2 rounded-lg cursor-pointer">Unlock</button>
+        <button id="logsLockBtn" type="button" class="bg-slate-200 text-slate-800 text-sm font-semibold px-4 py-2 rounded-lg cursor-pointer">Lock</button>
+      </form>
+    </section>
+
+    <section id="logsContent" class="hidden space-y-6">
+      <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-action="preset-days" data-days="1" class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold cursor-pointer">24h</button>
+            <button type="button" data-action="preset-days" data-days="7" class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold cursor-pointer">7d</button>
+            <button type="button" data-action="preset-days" data-days="30" class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold cursor-pointer">30d</button>
+            <button type="button" data-action="preset-days" data-days="" class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold cursor-pointer">All</button>
+            <button id="refreshLogsBtn" type="button" class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold cursor-pointer">Refresh</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input id="autoRefreshToggle" type="checkbox" class="rounded border-slate-300" />
+              <span>Auto-refresh (30s)</span>
+            </label>
+            <button type="button" data-action="export-json" class="px-2.5 py-1 rounded-lg bg-blue-950 text-white font-semibold cursor-pointer">Export JSON</button>
+            <button type="button" data-action="export-csv" class="px-2.5 py-1 rounded-lg bg-emerald-700 text-white font-semibold cursor-pointer">Export CSV</button>
+            <button id="openAiAnalysisBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-indigo-700 text-white font-semibold cursor-pointer">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v1a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4Z"/><path d="M6 10a6 6 0 0 0 12 0"/></svg>
+              AI Analysis
+            </button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
+          <input id="querySyntaxInput" type="text" placeholder='Query: role:STUDENT status:NEW urgency:HIGH grade:12A action:REVOKE revoked:true since:2026-12-01 "phrase"' class="md:col-span-2 rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono" />
+          <input id="dateFromInput" type="date" class="rounded-lg border border-slate-300 px-2.5 py-2 text-xs" />
+          <input id="dateToInput" type="date" class="rounded-lg border border-slate-300 px-2.5 py-2 text-xs" />
+        </div>
+      </div>
+
+      <div id="tokenSummaryGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+      <div id="aiAnalysisPanel" class="hidden bg-white rounded-xl border border-indigo-200 p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-base font-bold">AI Analysis (Backspaced &amp; Delayed Draft Ideas)</h3>
+          <div class="flex gap-2">
+            <button id="refreshAiAnalysisBtn" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-700 text-white text-xs font-semibold cursor-pointer">Run Analysis</button>
+            <button id="closeAiAnalysisBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-xs font-semibold cursor-pointer">Close</button>
+          </div>
+        </div>
+        <div id="aiAnalysisContainer" class="space-y-2 text-xs"></div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-amber-300 p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold">Held Watched Student Submissions (Quarantine)</h3>
+          <button id="refreshWatchedBtn" type="button" class="px-3 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-semibold cursor-pointer">Refresh</button>
+        </div>
+        <div id="watchedSubmissionsContainer" class="space-y-3"></div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold">Unified Submissions &amp; Tokens Feed</h3>
+          <button id="refreshFeedBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold cursor-pointer">Refresh</button>
+        </div>
+        <div id="submissionsFeedContainer" class="space-y-2"></div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-bold">People &amp; Token Registry</h3>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="peopleSearchInput" type="text" placeholder="Search name, grade, hash..." class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs" />
+            <select id="peopleRoleFilter" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white">
+              <option value="">All Roles</option>
+              <option value="STUDENT">STUDENT</option>
+              <option value="PARENT">PARENT</option>
+            </select>
+            <button type="button" data-action="bulk-revoke" data-revoked="true" class="px-2.5 py-1.5 rounded-lg bg-red-700 text-white text-xs font-semibold cursor-pointer">Bulk Revoke</button>
+            <button type="button" data-action="bulk-revoke" data-revoked="false" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold cursor-pointer">Bulk Restore</button>
+            <button id="refreshPeopleBtn" type="button" class="px-3 py-1.5 rounded-lg bg-blue-950 text-white text-xs font-semibold cursor-pointer">Refresh</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto border border-slate-200 rounded-lg">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase">
+              <tr>
+                <th class="py-2 px-3"><input id="selectAllPeople" type="checkbox" /></th>
+                <th class="py-2 px-3">Person</th>
+                <th class="py-2 px-3">Role / Grade</th>
+                <th class="py-2 px-3">Token</th>
+                <th class="py-2 px-3">Reports</th>
+                <th class="py-2 px-3">Status</th>
+                <th class="py-2 px-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="peopleTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+        <div id="revealedTokenBox" class="hidden rounded-lg bg-amber-50 border border-amber-300 p-3 text-xs font-mono break-all"></div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold">Daily Submissions Breakdown</h3>
+          <span id="dailyCountBadge" class="text-xs text-slate-500">0 days</span>
+        </div>
+        <div class="overflow-x-auto border border-slate-200 rounded-lg">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase">
+              <tr>
+                <th class="py-2 px-3">Date</th>
+                <th class="py-2 px-3">Total</th>
+                <th class="py-2 px-3">Student</th>
+                <th class="py-2 px-3">Parent</th>
+                <th class="py-2 px-3">HIGH</th>
+                <th class="py-2 px-3">Counseling</th>
+                <th class="py-2 px-3">Revoked</th>
+                <th class="py-2 px-3">Volume</th>
+              </tr>
+            </thead>
+            <tbody id="dailySubmissionsBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-amber-200 p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-bold">Name Analysis Inspector</h3>
+          <div class="flex gap-2">
+            <input id="nameAnalysisInput" type="text" placeholder="Filter by name..." class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs" />
+            <button id="runNameAnalysisBtn" type="button" class="px-3 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-semibold cursor-pointer">Analyze</button>
+          </div>
+        </div>
+        <div id="nameAnalysisContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold">Audit Logs</h3>
+          <span id="logsTotalBadge" class="text-xs text-slate-500">0 entries</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 uppercase">
+                <th class="py-2 pr-3">Actor</th>
+                <th class="py-2 pr-3">Action</th>
+                <th class="py-2 pr-3">Target Ref</th>
+                <th class="py-2 pr-3">Details</th>
+                <th class="py-2">Timestamp</th>
+              </tr>
+            </thead>
+            <tbody id="logsTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-bold">Full Reports Inspector</h3>
+          <div class="flex gap-2">
+            <input id="reportsSearchInput" type="text" placeholder="Search case code or details..." class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs" />
+            <button id="refreshReportsBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold cursor-pointer">Refresh</button>
+          </div>
+        </div>
+        <div id="fullReportsContainer" class="space-y-3"></div>
+      </div>
+
+      <div id="testerSection" class="bg-white rounded-xl border border-dashed border-slate-300 p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold">Reviewer Tester (Dev / Non-Production Only)</h3>
+          <span id="testerStatusBadge" class="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold">Checking...</span>
+        </div>
+        <form id="testerSubmitForm" class="space-y-2.5 text-xs">
+          <textarea id="testerTokenInput" rows="2" required placeholder="Bound token..." class="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono"></textarea>
+          <input id="testerDeviceInput" type="text" required placeholder="Device binding ID..." class="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <select id="testerCategoryInput" class="rounded-lg border border-slate-300 px-3 py-2 bg-white">
+              <option value="HELP">HELP</option>
+              <option value="BULLYING">BULLYING</option>
+              <option value="DRUGS">DRUGS</option>
+              <option value="SAFETY">SAFETY</option>
+            </select>
+            <select id="testerUrgencyInput" class="rounded-lg border border-slate-300 px-3 py-2 bg-white">
+              <option value="NORMAL">NORMAL</option>
+              <option value="LOW">LOW</option>
+              <option value="HIGH">HIGH</option>
+            </select>
+          </div>
+          <textarea id="testerDetailsInput" rows="2" required placeholder="Test report details..." class="w-full rounded-lg border border-slate-300 px-3 py-2"></textarea>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 text-white font-semibold cursor-pointer">Submit as Token</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const DEFAULT_API_BASE = "https://donbosco-safety-backend.vercel.app";
+    const STORAGE_KEYS = { apiBase: "dbhs_api_base", logsPass: "dbhs_logs_password", logsRole: "dbhs_logs_role" };
+
+    let logsPassword = sessionStorage.getItem(STORAGE_KEYS.logsPass) || "";
+    let logsRole = sessionStorage.getItem(STORAGE_KEYS.logsRole) || "DIRECTOR";
+    const peopleCache = {};
+    const selectedTokenIds = new Set();
+    let activeDaysFilter = "";
+    let autoRefreshTimer = null;
+    let lastExportPayload = { overview: null, people: [], reports: [], daily: [], names: [], watched: [], feed: [] };
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showAlert(message, type = "info") {
+      const el = document.getElementById("globalAlert");
+      if (!el) return;
+      const styles = {
+        info: "bg-blue-50 border-blue-200 text-blue-950",
+        success: "bg-emerald-50 border-emerald-200 text-emerald-950",
+        error: "bg-red-50 border-red-200 text-red-950"
+      };
+      el.className = `rounded-xl border px-4 py-3 text-sm font-medium ${styles[type] || styles.info}`;
+      el.textContent = message;
+      el.classList.remove("hidden");
+    }
+
+    function getApiBase() {
+      return (localStorage.getItem(STORAGE_KEYS.apiBase) || DEFAULT_API_BASE).trim().replace(/\/+$/, "") || DEFAULT_API_BASE;
+    }
+
+    function getStaffHeaders() {
+      if (!logsPassword) return {};
+      return logsRole === "COUNSELOR"
+        ? { "x-counselor-password": logsPassword }
+        : { "x-director-password": logsPassword };
+    }
+
+    async function apiRequest(path, options = {}) {
+      const res = await fetch(`${getApiBase()}${path}`, {
+        ...options,
+        headers: { "Content-Type": "application/json", ...(options.headers || {}) }
+      });
+      const text = await res.text();
+      const trimmed = (text || "").trim();
+      let data = {};
+      if (trimmed) {
+        if (trimmed.startsWith("<")) data = { detail: `Unexpected HTML response (HTTP ${res.status})` };
+        else {
+          try { data = JSON.parse(trimmed); } catch { data = { detail: trimmed }; }
+        }
+      }
+      if (!res.ok) throw new Error(data.detail || `Request failed with status ${res.status}`);
+      return data;
+    }
+
+    async function checkHealth() {
+      const dot = document.getElementById("healthDot");
+      const text = document.getElementById("healthText");
+      const badge = document.getElementById("testerStatusBadge");
+      try {
+        const data = await apiRequest("/health", { method: "GET", headers: {} });
+        dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400";
+        text.textContent = "Online";
+        const enabled = Boolean(data.tester_endpoints_enabled);
+        if (badge) badge.textContent = enabled ? "Enabled" : "Disabled";
+      } catch (err) {
+        dot.className = "w-2.5 h-2.5 rounded-full bg-red-400";
+        text.textContent = "Offline";
+      }
+    }
+
+    function parseQuerySyntax(raw) {
+      const filters = { role: "", status: "", urgency: "", grade: "", action: "", revoked: null, since: "", phrases: [] };
+      const regex = /(\w+):"([^"]+)"|(\w+):(\S+)|"([^"]+)"|(\S+)/g;
+      let m;
+      while ((m = regex.exec(raw || "")) !== null) {
+        const k = (m[1] || m[3] || "").toLowerCase();
+        const v = m[2] || m[4] || "";
+        if (k === "role") filters.role = v.toUpperCase();
+        else if (k === "status") filters.status = v.toUpperCase();
+        else if (k === "urgency") filters.urgency = v.toUpperCase();
+        else if (k === "grade") filters.grade = v.toUpperCase();
+        else if (k === "action") filters.action = v.toUpperCase();
+        else if (k === "revoked") filters.revoked = v.toLowerCase() === "true";
+        else if (k === "since") filters.since = v;
+        else if (m[5] || m[6]) filters.phrases.push((m[5] || m[6]).toLowerCase());
+      }
+      return filters;
+    }
+
+    function buildDateQuery(extra = {}) {
+      const params = new URLSearchParams();
+      const dateFrom = (document.getElementById("dateFromInput")?.value || "").trim();
+      const dateTo = (document.getElementById("dateToInput")?.value || "").trim();
+      if (activeDaysFilter && !dateFrom) params.set("days", activeDaysFilter);
+      if (dateFrom) params.set("date_from", dateFrom);
+      if (dateTo) params.set("date_to", dateTo);
+      Object.entries(extra).forEach(([k, v]) => {
+        if (v !== undefined && v !== null && v !== "") params.set(k, String(v));
+      });
+      const s = params.toString();
+      return s ? `?${s}` : "";
+    }
+
+    async function loadLogsOverview() {
+      if (!logsPassword) return;
+      const q = parseQuerySyntax(document.getElementById("querySyntaxInput")?.value || "");
+      const data = await apiRequest(`/api/logs/overview${buildDateQuery({ limit: 150 })}`, {
+        method: "GET",
+        headers: getStaffHeaders()
+      });
+      lastExportPayload.overview = data;
+      const ts = data.token_summary || {};
+      document.getElementById("tokenSummaryGrid").innerHTML = [
+        ["Total Tokens", ts.total_tokens ?? 0],
+        ["Student Tokens", ts.student_tokens ?? 0],
+        ["Parent Tokens", ts.parent_tokens ?? 0],
+        ["Revoked Tokens", ts.revoked_tokens ?? 0]
+      ]
+        .map(([l, v]) => `<div class="bg-white rounded-xl border border-slate-200 p-3"><div class="text-[11px] text-slate-500 font-semibold">${escapeHtml(l)}</div><div class="text-xl font-bold mt-1">${escapeHtml(v)}</div></div>`)
+        .join("");
+
+      const logs = (data.audit_logs || []).filter((l) => {
+        if (q.action && !String(l.action || "").toUpperCase().includes(q.action)) return false;
+        if (q.since && String(l.created_at || "") < q.since) return false;
+        const hay = `${l.actor_role} ${l.action} ${l.target_ref || ""} ${JSON.stringify(l.details || {})}`.toLowerCase();
+        return q.phrases.every((ph) => hay.includes(ph));
+      });
+      document.getElementById("logsTotalBadge").textContent = `${logs.length} / ${data.total_count ?? logs.length} entries`;
+      document.getElementById("logsTableBody").innerHTML = logs.length
+        ? logs.map((l) => `<tr><td class="py-2 pr-3 font-semibold">${escapeHtml(l.actor_role)}</td><td class="py-2 pr-3 font-mono">${escapeHtml(l.action)}</td><td class="py-2 pr-3 font-mono">${escapeHtml(l.target_ref || "")}</td><td class="py-2 pr-3 font-mono text-slate-600">${escapeHtml(JSON.stringify(l.details || {}))}</td><td class="py-2 text-slate-500">${escapeHtml(l.created_at || "")}</td></tr>`).join("")
+        : `<tr><td colspan="5" class="py-3 text-slate-500">No audit logs found.</td></tr>`;
+
+      document.getElementById("logsContent").classList.remove("hidden");
+      document.getElementById("logsAuthBadge").textContent = `Unlocked (${data.role || logsRole})`;
+      document.getElementById("logsAuthBadge").className = "text-xs px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 font-semibold";
+
+      await Promise.all([
+        loadPeople(),
+        loadFullReports(),
+        loadDailySubmissions(),
+        loadNameAnalysis(),
+        loadWatchedSubmissions(),
+        loadSubmissionsFeed()
+      ]);
+    }
+
+    async function loadDailySubmissions() {
+      const data = await apiRequest(`/api/logs/daily-submissions${buildDateQuery({ days: activeDaysFilter || 30 })}`, {
+        method: "GET",
+        headers: getStaffHeaders()
+      });
+      const days = data.days || [];
+      lastExportPayload.daily = days;
+      document.getElementById("dailyCountBadge").textContent = `${days.length} day(s)`;
+      const maxTotal = Math.max(1, ...days.map((d) => d.total || 0));
+      document.getElementById("dailySubmissionsBody").innerHTML = days.length
+        ? days.map((d) => {
+            const pct = Math.round(((d.total || 0) / maxTotal) * 100);
+            return `<tr><td class="py-2 px-3 font-mono">${escapeHtml(d.date)}</td><td class="py-2 px-3 font-bold">${escapeHtml(d.total)}</td><td class="py-2 px-3">${escapeHtml(d.STUDENT_TOKEN)}</td><td class="py-2 px-3">${escapeHtml(d.PARENT_TOKEN)}</td><td class="py-2 px-3 text-red-700 font-semibold">${escapeHtml(d.HIGH_urgency)}</td><td class="py-2 px-3 text-emerald-700 font-semibold">${escapeHtml(d.needs_counseling)}</td><td class="py-2 px-3 text-amber-700 font-semibold">${escapeHtml(d.revoked_tokens)}</td><td class="py-2 px-3 w-36"><div class="h-2.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full bg-blue-950" style="width:${pct}%"></div></div></td></tr>`;
+          }).join("")
+        : `<tr><td colspan="8" class="py-3 px-3 text-slate-500">No daily submissions in range.</td></tr>`;
+    }
+
+    async function loadNameAnalysis() {
+      const nameVal = (document.getElementById("nameAnalysisInput")?.value || "").trim();
+      const q = nameVal ? `?name=${encodeURIComponent(nameVal)}` : "";
+      const data = await apiRequest(`/api/logs/name-analysis${q}`, { method: "GET", headers: getStaffHeaders() });
+      const profiles = data.profiles || [];
+      lastExportPayload.names = profiles;
+      document.getElementById("nameAnalysisContainer").innerHTML = profiles.length
+        ? profiles.slice(0, 20).map((p) => `<div class="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-1"><div class="font-bold">${escapeHtml(p.display_name)}</div><div class="text-slate-600">Roster: ${p.roster_matches.length} • Tokens: ${p.tokens.length} • Reports: ${p.reports.length}</div><div class="flex flex-wrap gap-1">${(p.anomalies || []).map((a) => `<span class="px-1.5 py-0.5 rounded bg-red-100 text-red-900 font-mono text-[10px]">${escapeHtml(a)}</span>`).join("")}</div></div>`).join("")
+        : `<div class="text-slate-500">No matching profiles.</div>`;
+    }
+
+    async function loadPeople() {
+      const q = parseQuerySyntax(document.getElementById("querySyntaxInput")?.value || "");
+      const search = (document.getElementById("peopleSearchInput")?.value || "").trim();
+      const role = document.getElementById("peopleRoleFilter")?.value || q.role || "";
+      const extra = { limit: 150, role };
+      if (search) extra.search = search;
+      if (q.revoked !== null) extra.revoked = q.revoked;
+      const data = await apiRequest(`/api/logs/people${buildDateQuery(extra)}`, { method: "GET", headers: getStaffHeaders() });
+      const people = (data.people || []).filter((p) => {
+        if (q.grade && !String(p.grade_section || "").toUpperCase().includes(q.grade)) return false;
+        const hay = `${p.full_name} ${p.role} ${p.grade_section || ""} ${p.token_hash}`.toLowerCase();
+        return q.phrases.every((ph) => hay.includes(ph));
+      });
+      lastExportPayload.people = people;
+      const tbody = document.getElementById("peopleTableBody");
+      if (!people.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-3 px-3 text-slate-500">No registered people found.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = people.map((p) => {
+        peopleCache[p.id] = p;
+        const checked = selectedTokenIds.has(Number(p.id)) ? "checked" : "";
+        return `<tr>
+          <td class="py-2 px-3"><input type="checkbox" data-action="select-person" data-person-id="${escapeHtml(p.id)}" ${checked} /></td>
+          <td class="py-2 px-3 font-semibold">${escapeHtml(p.full_name)}</td>
+          <td class="py-2 px-3">${escapeHtml(p.role)} • ${escapeHtml(p.grade_section || "—")}</td>
+          <td class="py-2 px-3 font-mono text-[11px]">${escapeHtml(p.token_preview || p.token_hash.slice(0, 12))}</td>
+          <td class="py-2 px-3 font-bold">${escapeHtml(p.report_count ?? 0)}</td>
+          <td class="py-2 px-3">${p.is_revoked ? `<span class="px-2 py-0.5 rounded bg-red-100 text-red-900 font-semibold">REVOKED</span>` : `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-semibold">ACTIVE</span>`}</td>
+          <td class="py-2 px-3 text-right space-x-1.5 whitespace-nowrap">
+            <button type="button" data-action="use-person-token" data-person-id="${escapeHtml(p.id)}" class="px-2 py-1 rounded bg-amber-100 text-amber-950 font-semibold cursor-pointer">Load Tester</button>
+            ${p.encrypted_token ? `<button type="button" data-action="reveal-person-token" data-person-id="${escapeHtml(p.id)}" class="px-2 py-1 rounded bg-slate-100 text-slate-900 font-semibold cursor-pointer">Show Token</button>` : ""}
+            <button type="button" data-action="toggle-revoke" data-person-id="${escapeHtml(p.id)}" data-next-revoked="${p.is_revoked ? "false" : "true"}" class="px-2 py-1 rounded ${p.is_revoked ? "bg-emerald-700 text-white" : "bg-red-700 text-white"} font-semibold cursor-pointer">${p.is_revoked ? "Restore" : "Revoke"}</button>
+          </td>
+        </tr>`;
+      }).join("");
+    }
+
+    async function loadWatchedSubmissions() {
+      const data = await apiRequest(`/api/logs/watched-submissions${buildDateQuery({ limit: 100 })}`, { method: "GET", headers: getStaffHeaders() });
+      const items = data.watched || [];
+      lastExportPayload.watched = items;
+      const container = document.getElementById("watchedSubmissionsContainer");
+      container.innerHTML = items.length
+        ? items.map((w) => `<div class="rounded-xl border border-amber-300 bg-amber-50/50 p-4 space-y-2 text-xs">
+            <div class="flex items-center justify-between"><span class="font-mono font-bold">${escapeHtml(w.case_code)}</span><span class="font-semibold">${escapeHtml(w.full_name)} • ${escapeHtml(w.status)}</span></div>
+            <div class="font-mono text-[11px] text-slate-600">Token: ${escapeHtml(w.token_preview || "")}</div>
+            <textarea id="held-details-${escapeHtml(w.id)}" rows="2" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5">${escapeHtml(w.details || "")}</textarea>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="held-assign-${escapeHtml(w.id)}" type="text" placeholder="Assigned to..." class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5" />
+              <input id="held-note-${escapeHtml(w.id)}" type="text" placeholder="Note..." class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5" />
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-action="held-action" data-held-id="${escapeHtml(w.id)}" data-decision="HOLD" class="px-3 py-1.5 rounded-lg bg-slate-700 text-white font-semibold cursor-pointer">Delay</button>
+              <button type="button" data-action="held-action" data-held-id="${escapeHtml(w.id)}" data-decision="PASS_COUNSELOR" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white font-semibold cursor-pointer">Pass Counselor</button>
+              <button type="button" data-action="held-action" data-held-id="${escapeHtml(w.id)}" data-decision="PASS_DIRECTOR" class="px-3 py-1.5 rounded-lg bg-blue-950 text-white font-semibold cursor-pointer">Pass Director</button>
+              <button type="button" data-action="revoke-by-hash" data-token-hash="${escapeHtml(w.token_hash || "")}" class="px-3 py-1.5 rounded-lg bg-red-700 text-white font-semibold cursor-pointer">Revoke</button>
+            </div>
+          </div>`).join("")
+        : `<div class="text-xs text-slate-500">No watched student submissions held in Logs.</div>`;
+    }
+
+    async function loadSubmissionsFeed() {
+      const data = await apiRequest(`/api/logs/submissions-feed${buildDateQuery({ limit: 100 })}`, { method: "GET", headers: getStaffHeaders() });
+      const feed = data.feed || [];
+      lastExportPayload.feed = feed;
+      document.getElementById("submissionsFeedContainer").innerHTML = feed.length
+        ? feed.map((item) => `<div class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs space-y-1"><div class="flex justify-between"><span class="font-mono font-bold">${escapeHtml(item.case_code)}</span><span class="font-semibold">${escapeHtml(item.stream)} • ${escapeHtml(item.status)}</span></div><div class="text-slate-600">${escapeHtml(item.full_name)} • ${escapeHtml(item.token_preview || "")} • ${escapeHtml(item.category)}</div><p class="whitespace-pre-line">${escapeHtml(item.details || "")}</p></div>`).join("")
+        : `<div class="text-xs text-slate-500">No submissions in feed.</div>`;
+    }
+
+    async function loadFullReports() {
+      const search = (document.getElementById("reportsSearchInput")?.value || "").trim();
+      const extra = { limit: 100 };
+      if (search) extra.search = search;
+      const data = await apiRequest(`/api/logs/reports${buildDateQuery(extra)}`, { method: "GET", headers: getStaffHeaders() });
+      const reports = data.reports || [];
+      lastExportPayload.reports = reports;
+      const statuses = ["NEW", "IN_REVIEW", "COUNSELOR_ASSIGNED", "RESOLVED"];
+      document.getElementById("fullReportsContainer").innerHTML = reports.length
+        ? reports.map((r) => `<div class="rounded-xl border border-slate-200 p-4 space-y-2 text-xs">
+            <div class="flex flex-wrap justify-between gap-2"><span class="font-mono font-bold">${escapeHtml(r.case_code)}</span><span>${escapeHtml(r.source_type)} • ${escapeHtml(r.category)} • ${escapeHtml(r.urgency)} • ${escapeHtml(r.status)}</span></div>
+            <p class="whitespace-pre-line text-slate-800">${escapeHtml(r.details || "")}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <select id="lr-status-${escapeHtml(r.id)}" class="rounded-lg border border-slate-300 px-2.5 py-1.5 bg-white">${statuses.map((s) => `<option value="${s}" ${r.status === s ? "selected" : ""}>${s}</option>`).join("")}</select>
+              <input id="lr-assign-${escapeHtml(r.id)}" type="text" value="${escapeHtml(r.assigned_to || "")}" placeholder="Assigned to..." class="rounded-lg border border-slate-300 px-2.5 py-1.5" />
+              <input id="lr-note-${escapeHtml(r.id)}" type="text" value="${escapeHtml(r.counselor_note || "")}" placeholder="Note..." class="rounded-lg border border-slate-300 px-2.5 py-1.5" />
+            </div>
+            <button type="button" data-action="save-report" data-report-id="${escapeHtml(r.id)}" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white font-semibold cursor-pointer">Save</button>
+          </div>`).join("")
+        : `<div class="text-xs text-slate-500">No reports found.</div>`;
+    }
+
+    async function runAiAnalysis() {
+      const panel = document.getElementById("aiAnalysisPanel");
+      const container = document.getElementById("aiAnalysisContainer");
+      panel.classList.remove("hidden");
+      container.innerHTML = `<div class="text-slate-500">Analyzing...</div>`;
+      const data = await apiRequest("/api/logs/ai-analysis", { method: "POST", headers: getStaffHeaders(), body: JSON.stringify({ limit: 50 }) });
+      const items = data.analyses || [];
+      container.innerHTML = items.length
+        ? items.map((a) => `<div class="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-1"><div class="flex justify-between"><span class="font-bold">${escapeHtml(a.full_name)} (${escapeHtml(a.grade_section || "—")})</span><span class="font-mono font-bold">${escapeHtml(a.risk_level)}</span></div><p>${escapeHtml(a.summary)}</p><p class="text-indigo-900">${escapeHtml(a.reason)}</p></div>`).join("")
+        : `<div class="text-slate-500">No draft telemetry captured yet.</div>`;
+    }
+
+    document.getElementById("toggleApiBtn").addEventListener("click", () => document.getElementById("apiPanel").classList.toggle("hidden"));
+    document.getElementById("saveApiBtn").addEventListener("click", () => {
+      localStorage.setItem(STORAGE_KEYS.apiBase, (document.getElementById("apiBaseInput").value || DEFAULT_API_BASE).trim());
+      checkHealth();
+    });
+
+    document.getElementById("logsLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      logsRole = document.getElementById("logsRoleSelect").value;
+      logsPassword = document.getElementById("logsPasswordInput").value;
+      try {
+        await apiRequest(logsRole === "COUNSELOR" ? "/api/counselor/login" : "/api/director/login", {
+          method: "POST",
+          body: JSON.stringify({ password: logsPassword })
+        });
+        sessionStorage.setItem(STORAGE_KEYS.logsPass, logsPassword);
+        sessionStorage.setItem(STORAGE_KEYS.logsRole, logsRole);
+        document.getElementById("logsPasswordInput").value = "";
+        showAlert("Unlocked.", "success");
+        await loadLogsOverview();
+      } catch (err) {
+        logsPassword = "";
+        showAlert(err.message, "error");
+      }
+    });
+
+    document.getElementById("logsLockBtn").addEventListener("click", () => {
+      logsPassword = "";
+      sessionStorage.removeItem(STORAGE_KEYS.logsPass);
+      if (autoRefreshTimer) clearInterval(autoRefreshTimer);
+      document.getElementById("logsContent").classList.add("hidden");
+      document.getElementById("logsAuthBadge").textContent = "Locked";
+      document.getElementById("logsAuthBadge").className = "text-xs px-2.5 py-1 rounded-full bg-slate-200 text-slate-800 font-semibold";
+    });
+
+    document.addEventListener("click", async (e) => {
+      const el = e.target.closest("[data-action]");
+      if (!el) return;
+      const action = el.dataset.action;
+      if (action === "preset-days") {
+        activeDaysFilter = el.dataset.days || "";
+        return loadLogsOverview().catch((err) => showAlert(err.message, "error"));
+      }
+      if (action === "export-json") {
+        const blob = new Blob([JSON.stringify(lastExportPayload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "donbosco-logs.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        return;
+      }
+      if (action === "export-csv") {
+        const rows = lastExportPayload.reports || [];
+        const cols = ["case_code", "source_type", "category", "urgency", "status", "created_at"];
+        const lines = [cols.join(",")].concat(rows.map((r) => cols.map((c) => `"${String(r[c] ?? "").replace(/"/g, '""')}"`).join(",")));
+        const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "donbosco-reports.csv";
+        a.click();
+        URL.revokeObjectURL(url);
+        return;
+      }
+      if (action === "use-person-token") {
+        const p = peopleCache[el.dataset.personId];
+        if (p?.encrypted_token) document.getElementById("testerTokenInput").value = p.encrypted_token;
+        showAlert("Loaded token into tester (note: backend still enforces device_binding_id).", "info");
+        return;
+      }
+      if (action === "reveal-person-token") {
+        const p = peopleCache[el.dataset.personId];
+        const box = document.getElementById("revealedTokenBox");
+        if (p?.encrypted_token && box) {
+          box.textContent = `Token (${p.full_name}): ${p.encrypted_token}`;
+          box.classList.remove("hidden");
+        }
+        return;
+      }
+      if (action === "toggle-revoke") {
+        const id = Number(el.dataset.personId);
+        const revoked = el.dataset.nextRevoked === "true";
+        await apiRequest(`/api/logs/people/${id}/revoke`, {
+          method: "PATCH",
+          headers: { "x-director-password": logsPassword },
+          body: JSON.stringify({ revoked, reason: "Reviewer toggle" })
+        });
+        await Promise.all([loadPeople(), loadLogsOverview()]);
+        return;
+      }
+      if (action === "bulk-revoke") {
+        const ids = Array.from(selectedTokenIds);
+        if (!ids.length) return showAlert("Select people first.", "info");
+        const revoked = el.dataset.revoked === "true";
+        await apiRequest("/api/logs/people/bulk-revoke", {
+          method: "POST",
+          headers: { "x-director-password": logsPassword },
+          body: JSON.stringify({ token_ids: ids, revoked, reason: "Bulk reviewer action" })
+        });
+        selectedTokenIds.clear();
+        await Promise.all([loadPeople(), loadLogsOverview()]);
+        return;
+      }
+      if (action === "held-action") {
+        const heldId = Number(el.dataset.heldId);
+        const decision = el.dataset.decision;
+        await apiRequest(`/api/logs/watched-submissions/${heldId}/decision`, {
+          method: "POST",
+          headers: getStaffHeaders(),
+          body: JSON.stringify({
+            decision,
+            details: document.getElementById(`held-details-${heldId}`).value,
+            assigned_to: document.getElementById(`held-assign-${heldId}`).value,
+            note: document.getElementById(`held-note-${heldId}`).value
+          })
+        });
+        await Promise.all([loadWatchedSubmissions(), loadSubmissionsFeed(), loadFullReports()]);
+        return;
+      }
+      if (action === "revoke-by-hash") {
+        const match = Object.values(peopleCache).find((p) => p && p.token_hash === el.dataset.tokenHash);
+        if (!match) return showAlert("Refresh People first to locate token ID.", "info");
+        await apiRequest(`/api/logs/people/${match.id}/revoke`, {
+          method: "PATCH",
+          headers: { "x-director-password": logsPassword },
+          body: JSON.stringify({ revoked: true, reason: "Revoked from quarantine" })
+        });
+        await Promise.all([loadPeople(), loadWatchedSubmissions()]);
+        return;
+      }
+      if (action === "save-report") {
+        const id = Number(el.dataset.reportId);
+        await apiRequest(`/api/logs/reports/${id}`, {
+          method: "PATCH",
+          headers: getStaffHeaders(),
+          body: JSON.stringify({
+            status: document.getElementById(`lr-status-${id}`).value,
+            assigned_to: document.getElementById(`lr-assign-${id}`).value,
+            counselor_note: document.getElementById(`lr-note-${id}`).value
+          })
+        });
+        showAlert("Report updated.", "success");
+      }
+    });
+
+    document.addEventListener("change", (e) => {
+      const cb = e.target.closest("[data-action='select-person']");
+      if (cb) {
+        const id = Number(cb.dataset.personId);
+        if (cb.checked) selectedTokenIds.add(id);
+        else selectedTokenIds.delete(id);
+      }
+    });
+
+    document.getElementById("selectAllPeople").addEventListener("change", (e) => {
+      const checked = e.target.checked;
+      document.querySelectorAll("[data-action='select-person']").forEach((cb) => {
+        cb.checked = checked;
+        const id = Number(cb.dataset.personId);
+        if (checked) selectedTokenIds.add(id);
+        else selectedTokenIds.delete(id);
+      });
+    });
+
+    document.getElementById("autoRefreshToggle").addEventListener("change", (e) => {
+      if (autoRefreshTimer) clearInterval(autoRefreshTimer);
+      autoRefreshTimer = null;
+      if (e.target.checked) autoRefreshTimer = setInterval(() => { if (logsPassword) loadLogsOverview().catch(() => {}); }, 30000);
+    });
+
+    document.getElementById("testerSubmitForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const data = await apiRequest("/api/logs/submit-as-token", {
+          method: "POST",
+          headers: getStaffHeaders(),
+          body: JSON.stringify({
+            token: document.getElementById("testerTokenInput").value.trim(),
+            device_binding_id: document.getElementById("testerDeviceInput").value.trim(),
+            category: document.getElementById("testerCategoryInput").value,
+            urgency: document.getElementById("testerUrgencyInput").value,
+            details: document.getElementById("testerDetailsInput").value.trim()
+          })
+        });
+        showAlert(`Tester submitted: ${data.report.case_code}`, "success");
+        await Promise.all([loadFullReports(), loadSubmissionsFeed()]);
+      } catch (err) {
+        showAlert(err.message, "error");
+      }
+    });
+
+    document.getElementById("refreshLogsBtn").addEventListener("click", () => loadLogsOverview().catch((e) => showAlert(e.message, "error")));
+    document.getElementById("refreshWatchedBtn").addEventListener("click", () => loadWatchedSubmissions().catch((e) => showAlert(e.message, "error")));
+    document.getElementById("refreshFeedBtn").addEventListener("click", () => loadSubmissionsFeed().catch((e) => showAlert(e.message, "error")));
+    document.getElementById("refreshPeopleBtn").addEventListener("click", () => loadPeople().catch((e) => showAlert(e.message, "error")));
+    document.getElementById("refreshReportsBtn").addEventListener("click", () => loadFullReports().catch((e) => showAlert(e.message, "error")));
+    document.getElementById("runNameAnalysisBtn").addEventListener("click", () => loadNameAnalysis().catch((e) => showAlert(e.message, "error")));
+    document.getElementById("openAiAnalysisBtn").addEventListener("click", () => runAiAnalysis().catch((e) => showAlert(e.message, "error")));
+    document.getElementById("refreshAiAnalysisBtn").addEventListener("click", () => runAiAnalysis().catch((e) => showAlert(e.message, "error")));
+    document.getElementById("closeAiAnalysisBtn").addEventListener("click", () => document.getElementById("aiAnalysisPanel").classList.add("hidden"));
+
+    document.getElementById("apiBaseInput").value = getApiBase();
+    document.getElementById("logsRoleSelect").value = logsRole;
+    checkHealth();
+    if (logsPassword) loadLogsOverview().catch(() => { logsPassword = ""; sessionStorage.removeItem(STORAGE_KEYS.logsPass); });
+  </script>
+</body>
+</html>
