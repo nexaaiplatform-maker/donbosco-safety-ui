@@ -372,46 +372,51 @@
     }
 
     async function loadLogsOverview() {
-      if (!logsPassword) return;
+      if (!logsPassword) {
+        document.getElementById("logsContent")?.classList.add("hidden");
+        document.getElementById("logsAuthBadge").textContent = "Locked";
+        document.getElementById("logsAuthBadge").className = "text-xs px-2.5 py-1 rounded-full bg-slate-200 text-slate-800 font-semibold";
+        return;
+      }
       const q = parseQuerySyntax(document.getElementById("querySyntaxInput")?.value || "");
       const data = await apiRequest(`/api/logs/overview${buildDateQuery({ limit: 150 })}`, {
         method: "GET",
         headers: getStaffHeaders()
       });
       lastExportPayload.overview = data;
-      const ts = data.token_summary || {};
-      document.getElementById("tokenSummaryGrid").innerHTML = [
-        ["Total Tokens", ts.total_tokens ?? 0],
-        ["Student Tokens", ts.student_tokens ?? 0],
-        ["Parent Tokens", ts.parent_tokens ?? 0],
-        ["Revoked Tokens", ts.revoked_tokens ?? 0]
-      ]
-        .map(([l, v]) => `<div class="bg-white rounded-xl border border-slate-200 p-3"><div class="text-[11px] text-slate-500 font-semibold">${escapeHtml(l)}</div><div class="text-xl font-bold mt-1">${escapeHtml(v)}</div></div>`)
-        .join("");
-
-      const logs = (data.audit_logs || []).filter((l) => {
-        if (q.action && !String(l.action || "").toUpperCase().includes(q.action)) return false;
-        if (q.since && String(l.created_at || "") < q.since) return false;
-        const hay = `${l.actor_role} ${l.action} ${l.target_ref || ""} ${JSON.stringify(l.details || {})}`.toLowerCase();
-        return q.phrases.every((ph) => hay.includes(ph));
-      });
-      document.getElementById("logsTotalBadge").textContent = `${logs.length} / ${data.total_count ?? logs.length} entries`;
-      document.getElementById("logsTableBody").innerHTML = logs.length
-        ? logs.map((l) => `<tr><td class="py-2 pr-3 font-semibold">${escapeHtml(l.actor_role)}</td><td class="py-2 pr-3 font-mono">${escapeHtml(l.action)}</td><td class="py-2 pr-3 font-mono">${escapeHtml(l.target_ref || "")}</td><td class="py-2 pr-3 font-mono text-slate-600">${escapeHtml(JSON.stringify(l.details || {}))}</td><td class="py-2 text-slate-500">${escapeHtml(l.created_at || "")}</td></tr>`).join("")
-        : `<tr><td colspan="5" class="py-3 text-slate-500">No audit logs found.</td></tr>`;
-
-      document.getElementById("logsContent").classList.remove("hidden");
-      document.getElementById("logsAuthBadge").textContent = `Unlocked (${data.role || logsRole})`;
-      document.getElementById("logsAuthBadge").className = "text-xs px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 font-semibold";
-
-      await Promise.all([
-        loadPeople(),
-        loadFullReports(),
-        loadDailySubmissions(),
-        loadNameAnalysis(),
-        loadWatchedSubmissions(),
-        loadSubmissionsFeed()
-      ]);
+    async function apiRequest(path, options = {}) {
+      let res;
+      try {
+        res = await fetch(`${getApiBase()}${path}`, {
+          ...options,
+          headers: { "Content-Type": "application/json", ...(options.headers || {}) }
+        });
+      } catch (networkErr) {
+        throw new Error(`Network/CORS error connecting to ${getApiBase()} (check internet or ALLOWED_ORIGINS).`);
+      }
+      const text = await res.text();
+      const trimmed = (text || "").trim();
+      let data = {};
+      if (trimmed) {
+        if (trimmed.startsWith("<")) data = { detail: `Unexpected HTML response (HTTP ${res.status})` };
+        else {
+          try { data = JSON.parse(trimmed); } catch { data = { detail: trimmed }; }
+        }
+      }
+      if (!res.ok) {
+        if (res.status === 401 && path !== "/api/director/login" && path !== "/api/counselor/login") {
+          logsPassword = "";
+          sessionStorage.removeItem(STORAGE_KEYS.logsPass);
+          document.getElementById("logsContent")?.classList.add("hidden");
+          const badge = document.getElementById("logsAuthBadge");
+          if (badge) {
+            badge.textContent = "Locked";
+            badge.className = "text-xs px-2.5 py-1 rounded-full bg-slate-200 text-slate-800 font-semibold";
+          }
+        }
+        throw new Error(data.detail || `Request failed with status ${res.status}`);
+      }
+      return data;
     }
 
     async function loadDailySubmissions() {
