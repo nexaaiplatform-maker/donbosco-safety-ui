@@ -550,34 +550,6 @@
                 ${contactSummary ? `<div class="text-xs text-emerald-900 bg-emerald-50 border border-emerald-100 rounded-lg px-3 py-1.5"><strong>Preferred Counselor Contact:</strong> ${escapeHtml(contactSummary)}</div>` : ""}
                 <p class="text-sm text-slate-900 whitespace-pre-line leading-relaxed bg-white border border-slate-200 rounded-lg p-3">${escapeHtml(rawDetails || "No message details provided.")}</p>
               </div>
-
-              <div class="grid grid-cols-1 md:grid-cols-4 gap-2 pt-2 border-t border-slate-100">
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Status</label>
-                  <select id="c-status-${r.id}" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white">
-                    ${optionsHtml}
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Assigned Counselor / Coordinator</label>
-                  <input id="c-assign-${r.id}" type="text" value="${escapeHtml(r.assigned_to || "")}" placeholder="Counselor or coordinator name..." class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
-                </div>
-                <div class="md:col-span-2">
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Counseling / Follow-Up Note</label>
-                  <input id="c-note-${r.id}" type="text" value="${escapeHtml(r.counselor_note || "")}" placeholder="Add counseling session or follow-up note..." class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
-                </div>
-              </div>
-
-              <div>
-                <button
-                  type="button"
-                  data-action="save-case"
-                  data-report-id="${escapeHtml(r.id)}"
-                  class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold px-3.5 py-1.5 rounded-lg transition cursor-pointer"
-                >
-                  Save Counseling Update
-                </button>
-              </div>
             </div>
           `;
         })
