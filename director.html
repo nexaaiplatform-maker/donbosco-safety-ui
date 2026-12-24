@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>የዳይሬክተር ዳሽቦርድ • Don Bosco Director Portal</title>
+  <title>የአማካሪዎች እና አስተባባሪዎች ዳሽቦርድ • Counselor &amp; Coordinator Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,32 +22,45 @@
       };
     }
   </script>
+  <style>
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+      width: 100%;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      min-width: 0;
+    }
+  </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
-  <header class="bg-blue-950 text-white shadow-sm border-b border-blue-900">
+  <header class="bg-emerald-950 text-white shadow-sm border-b border-emerald-900">
     <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <p class="text-xs uppercase tracking-wider text-amber-300 font-semibold">
-          Don Bosco Catholic High School • Addis Ababa • Director Administration
+          Don Bosco Catholic High School • Counseling &amp; Student Support
         </p>
         <h1 class="text-lg sm:text-xl font-bold tracking-tight">
-          የዳይሬክተር ዳሽቦርድ • Director Safety Console
+          የአማካሪዎች እና አስተባባሪዎች ዳሽቦርድ • Counselor &amp; Coordinator Console
         </h1>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex items-center gap-2">
         <button
           type="button"
           data-action="toggle-guide"
-          class="text-xs font-semibold bg-amber-400 hover:bg-amber-300 text-blue-950 px-3 py-1.5 rounded-lg transition cursor-pointer"
+          class="text-xs font-semibold bg-amber-400 hover:bg-amber-300 text-emerald-950 px-3 py-1.5 rounded-lg transition cursor-pointer"
         >
           የአጠቃቀም መመሪያ
         </button>
-        <span id="healthDot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-        <span id="healthText" class="text-xs text-slate-200 font-medium">Checking...</span>
+        <span id="healthDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+        <span id="healthText" class="text-xs text-slate-200">Checking...</span>
         <button
           type="button"
           data-action="toggle-api"
-          class="text-xs text-slate-200 hover:text-white bg-blue-900 border border-blue-700 px-2.5 py-1 rounded-lg transition cursor-pointer"
+          class="text-xs text-slate-200 hover:text-white bg-emerald-900 border border-emerald-700 px-2.5 py-1 rounded-lg transition cursor-pointer"
         >
           Backend URL
         </button>
@@ -56,14 +69,14 @@
   </header>
 
   <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
-    <section id="amharicGuide" class="bg-white rounded-xl shadow-sm border border-blue-100 p-4 sm:p-5">
+    <section id="amharicGuide" class="bg-white rounded-xl shadow-sm border border-emerald-100 p-4 sm:p-5">
       <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">
-            ቀላል የዳይሬክተር መመሪያ • Director Guide
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-900 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+            ቀላል የአማካሪ እና አስተባባሪ መመሪያ • Counseling Guide
           </span>
           <h2 class="text-sm sm:text-base font-bold text-slate-900 mt-1">
-            የዳይሬክተር መቆጣጠሪያ እንዴት ይሰራል? እያንዳንዱ ክፍል ለምን ያስፈልጋል?
+            የምክር እና የድጋፍ ጉዳዮችን እንዴት እንከታተላለን?
           </h2>
         </div>
         <button
@@ -76,37 +89,26 @@
       </div>
 
       <div id="guideContent" class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs leading-relaxed">
-        <div class="rounded-xl bg-amber-50/70 border border-amber-100 p-3.5 space-y-1.5">
+        <div class="rounded-xl bg-emerald-50/70 border border-emerald-100 p-3.5 space-y-1.5">
           <div class="flex items-center gap-2">
-            <span class="w-5 h-5 rounded-full bg-amber-600 text-white text-[11px] font-bold inline-flex items-center justify-center">1</span>
-            <span class="font-bold text-amber-950">በቶከን ስም ማረጋገጥ</span>
+            <span class="w-5 h-5 rounded-full bg-emerald-700 text-white text-[11px] font-bold inline-flex items-center justify-center">1</span>
+            <span class="font-bold text-emerald-950">የምክር እና የድጋፍ ጥያቄዎችን መለየት</span>
           </div>
-          <p class="text-slate-700">የተማሪውን ወይም የወላጁን ቶከን አስገብተው <strong>የተመዘገበውን ስም</strong> ይመልከቱ።</p>
-          <p class="text-[11px] text-amber-950 bg-white/80 rounded-lg p-2 border border-amber-100">
-            <strong>ለምን ያስፈልጋል?</strong> ድጋፍ ወይም ክትትል ሲያስፈልግ በኦዲት ታሪክ ተመዝግቦ እንዲታይ ያደርጋል።
-          </p>
+          <p class="text-slate-700">እርዳታ የሚፈልጉ ተማሪዎችን እና ወላጆችን ጥያቄ ይመልከቱ።</p>
         </div>
-
         <div class="rounded-xl bg-blue-50/70 border border-blue-100 p-3.5 space-y-1.5">
           <div class="flex items-center gap-2">
             <span class="w-5 h-5 rounded-full bg-blue-950 text-white text-[11px] font-bold inline-flex items-center justify-center">2</span>
-            <span class="font-bold text-blue-950">የተማሪዎች ዝርዝር (ስም እና ክፍል ብቻ)</span>
+            <span class="font-bold text-blue-950">አስተባባሪ / አማካሪ መመደብ</span>
           </div>
-          <p class="text-slate-700">የት/ቤቱን ተማሪዎች <strong>ሙሉ ስም</strong> እና <strong>ክፍል/ሴክሽን</strong> ብቻ አስገብተው ይመዝግቡ።</p>
-          <p class="text-[11px] text-blue-900 bg-white/80 rounded-lg p-2 border border-blue-100">
-            <strong>ለምን ያስፈልጋል?</strong> ተማሪዎች ቶከን ሲጠይቁ የት/ቤቱ ተማሪ መሆናቸውን ያረጋግጣል።
-          </p>
+          <p class="text-slate-700">እያንዳንዱን ጉዳይ የሚከታተለውን አማካሪ ስም ይመድቡ።</p>
         </div>
-
-        <div class="rounded-xl bg-emerald-50/70 border border-emerald-100 p-3.5 space-y-1.5">
+        <div class="rounded-xl bg-amber-50/70 border border-amber-100 p-3.5 space-y-1.5">
           <div class="flex items-center gap-2">
-            <span class="w-5 h-5 rounded-full bg-emerald-700 text-white text-[11px] font-bold inline-flex items-center justify-center">3</span>
-            <span class="font-bold text-emerald-950">የሪፖርቶች ክትትል እና ማስታወሻ</span>
+            <span class="w-5 h-5 rounded-full bg-amber-600 text-white text-[11px] font-bold inline-flex items-center justify-center">3</span>
+            <span class="font-bold text-amber-950">የምክር ማስታወሻ እና ሚስጥራዊነት</span>
           </div>
-          <p class="text-slate-700">የቀረቡ ሪፖርቶችን ሁኔታ ይቀይሩ እና ማስታወሻ ያክሉ።</p>
-          <p class="text-[11px] text-emerald-950 bg-white/80 rounded-lg p-2 border border-emerald-100">
-            <strong>ለምን ያስፈልጋል?</strong> እያንዳንዱ ጥቆማ ወይም የእገዛ ጥያቄ በአማካሪ ወይም በአመራር እንዲከታተል።
-          </p>
+          <p class="text-slate-700">የክትትል ማስታወሻ ይጻፉ እና ሚስጥራዊነትን ይጠብቁ።</p>
         </div>
       </div>
     </section>
@@ -120,13 +122,13 @@
           <input
             id="apiBaseInput"
             type="url"
-            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-700"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-700"
           />
         </div>
         <button
           id="saveApiBtn"
           type="button"
-          class="bg-blue-950 hover:bg-blue-900 text-white text-sm font-semibold px-4 py-2 rounded-lg transition cursor-pointer"
+          class="bg-emerald-900 hover:bg-emerald-800 text-white text-sm font-semibold px-4 py-2 rounded-lg transition cursor-pointer"
         >
           Save URL &amp; Check Health
         </button>
@@ -139,30 +141,30 @@
     <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Director Authentication</span>
-          <h2 class="text-base sm:text-lg font-bold text-slate-900">የዳይሬክተር መግቢያ • Unlock Director Console</h2>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Counselor &amp; Coordinator Access</span>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">የአማካሪ እና አስተባባሪ መግቢያ • Unlock Console</h2>
         </div>
-        <span id="directorAuthBadge" class="text-xs px-2.5 py-1 rounded-full bg-slate-200 text-slate-800 font-semibold self-start sm:self-auto">
+        <span id="counselorAuthBadge" class="text-xs px-2.5 py-1 rounded-full bg-slate-200 text-slate-800 font-semibold self-start sm:self-auto">
           Locked
         </span>
       </div>
 
-      <form id="directorLoginForm" class="flex flex-col sm:flex-row gap-3">
+      <form id="counselorLoginForm" class="flex flex-col sm:flex-row gap-3">
         <input
-          id="directorPasswordInput"
+          id="counselorPasswordInput"
           type="password"
           required
-          placeholder="የዳይሬክተር የይለፍ ቃል (DIRECTOR_PASSWORD)"
-          class="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700"
+          placeholder="የአማካሪ / አስተባባሪ የይለፍ ቃል (COUNSELOR_PASSWORD)"
+          class="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
         />
         <button
           type="submit"
-          class="bg-blue-950 hover:bg-blue-900 text-white text-sm font-semibold px-5 py-2 rounded-lg transition cursor-pointer"
+          class="bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold px-5 py-2 rounded-lg transition cursor-pointer"
         >
           ክፈት • Unlock
         </button>
         <button
-          id="directorLockBtn"
+          id="counselorLockBtn"
           type="button"
           class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-semibold px-4 py-2 rounded-lg transition cursor-pointer"
         >
@@ -171,147 +173,13 @@
       </form>
     </div>
 
-    <div id="directorConsole" class="hidden space-y-6">
-      <div class="bg-white rounded-xl shadow-sm border border-amber-300 p-5 space-y-3">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800">Token Identity Lookup</span>
-          <h3 class="text-base font-bold text-slate-900">
-            በቶከን የተመዘገበውን ስም ማየት • Reveal Name From Token
-          </h3>
-        </div>
-
-        <form id="directorLookupForm" class="space-y-3">
-          <textarea
-            id="lookupTokenInput"
-            rows="2"
-            required
-            placeholder="Paste student or parent encrypted token here..."
-            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-amber-600"
-          ></textarea>
-          <div class="flex flex-col sm:flex-row gap-3">
-            <input
-              id="lookupReasonInput"
-              type="text"
-              value="የደህንነት እና የምክር ክትትል"
-              placeholder="ምክንያት (Reason)"
-              class="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-600"
-            />
-            <button
-              type="submit"
-              class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold px-5 py-2.5 rounded-lg transition cursor-pointer"
-            >
-              ቶከን ፍታ እና ስም አሳይ • Reveal Name
-            </button>
-          </div>
-        </form>
-
-        <div id="decryptedIdentityBox" class="hidden rounded-xl bg-amber-50 border border-amber-300 p-4 text-xs text-amber-950"></div>
-      </div>
-
+    <div id="counselorConsole" class="hidden space-y-6">
       <div id="summaryGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3"></div>
 
-      <div class="bg-white rounded-xl shadow-sm border border-blue-100 p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-900">School Student Roster</span>
-            <h3 class="text-base font-bold text-slate-900">
-              የተማሪዎች ዝርዝር መመዝገቢያ • Add Students (Name &amp; Grade Only)
-            </h3>
-          </div>
-          <span id="rosterCountBadge" class="text-xs px-2.5 py-1 rounded-full bg-blue-100 text-blue-950 font-semibold self-start sm:self-auto">
-            0 Students
-          </span>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <form id="addRosterStudentForm" class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-3">
-            <div class="text-xs font-bold text-slate-800">አንድ ተማሪ ጨምር • Add Single Student</div>
-            <div>
-              <label for="rosterFullName" class="block text-[11px] font-semibold text-slate-700 mb-1">ሙሉ ስም (Full Name) *</label>
-              <input
-                id="rosterFullName"
-                type="text"
-                required
-                placeholder="ለምሳሌ፡ አበበ በቀለ / Abebe Bikila"
-                class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-blue-700"
-              />
-            </div>
-            <div>
-              <label for="rosterGradeSection" class="block text-[11px] font-semibold text-slate-700 mb-1">ክፍል እና ሴክሽን (Grade/Section) *</label>
-              <input
-                id="rosterGradeSection"
-                type="text"
-                required
-                placeholder="ለምሳሌ፡ 12A"
-                class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-blue-700"
-              />
-            </div>
-            <button
-              type="submit"
-              class="w-full bg-blue-950 hover:bg-blue-900 text-white text-xs font-semibold py-2.5 rounded-lg transition cursor-pointer"
-            >
-              ተማሪውን መዝግብ • Save Student to Roster
-            </button>
-          </form>
-
-          <form id="bulkRosterForm" class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-3">
-            <div class="text-xs font-bold text-slate-800">በብዛት አስገባ • Bulk Import (Full Name, Grade/Section)</div>
-            <div>
-              <label for="bulkRosterLines" class="block text-[11px] text-slate-600 mb-1">
-                በእያንዳንዱ መስመር፡ <span class="font-mono">FULL_NAME, GRADE_SECTION</span>
-              </label>
-              <textarea
-                id="bulkRosterLines"
-                rows="3"
-                required
-                placeholder="Abebe Bikila, 12A&#10;Selamawit Tadesse, 12B"
-                class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-blue-700"
-              ></textarea>
-            </div>
-            <button
-              type="submit"
-              class="w-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold py-2.5 rounded-lg transition cursor-pointer"
-            >
-              ሁሉንም አስገባ • Import Roster Lines
-            </button>
-          </form>
-        </div>
-
-        <div class="space-y-2 pt-2 border-t border-slate-100">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <input
-              id="rosterSearchInput"
-              type="text"
-              placeholder="በስም ወይም በክፍል ፈልግ • Search roster..."
-              class="sm:w-72 rounded-lg border border-slate-300 px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-blue-700"
-            />
-            <button
-              id="refreshRosterBtn"
-              type="button"
-              class="text-xs font-semibold text-blue-900 hover:underline self-start sm:self-auto cursor-pointer"
-            >
-              ዝርዝሩን አድስ • Refresh Roster
-            </button>
-          </div>
-          <div class="overflow-x-auto max-h-64 overflow-y-auto border border-slate-200 rounded-lg">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead class="bg-slate-50 sticky top-0 border-b border-slate-200 text-slate-600 uppercase">
-                <tr>
-                  <th class="py-2 px-3">Full Name</th>
-                  <th class="py-2 px-3">Grade / Section</th>
-                  <th class="py-2 px-3 text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody id="rosterTableBody" class="divide-y divide-slate-100"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-wrap items-end gap-3">
-        <div>
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-col sm:flex-row sm:flex-wrap sm:items-end gap-3">
+        <div class="w-full sm:w-auto">
           <label for="filterStatus" class="block text-xs font-semibold text-slate-700 mb-1">ሁኔታ (Status)</label>
-          <select id="filterStatus" class="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+          <select id="filterStatus" class="w-full sm:w-auto rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
             <option value="">All Statuses</option>
             <option value="NEW">NEW</option>
             <option value="IN_REVIEW">IN_REVIEW</option>
@@ -320,21 +188,34 @@
             <option value="RESOLVED">RESOLVED</option>
           </select>
         </div>
-        <div>
+        <div class="w-full sm:w-auto">
           <label for="filterCategory" class="block text-xs font-semibold text-slate-700 mb-1">ምድብ (Category)</label>
-          <select id="filterCategory" class="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+          <select id="filterCategory" class="w-full sm:w-auto rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
             <option value="">All Categories</option>
+            <option value="HELP">HELP</option>
+            <option value="PARENT_CONCERN">PARENT_CONCERN</option>
             <option value="BULLYING">BULLYING</option>
             <option value="DRUGS">DRUGS</option>
             <option value="SAFETY">SAFETY</option>
-            <option value="HELP">HELP</option>
-            <option value="PARENT_CONCERN">PARENT_CONCERN</option>
           </select>
         </div>
+        <div class="w-full sm:flex-1 sm:min-w-[180px]">
+          <label for="filterSearch" class="block text-xs font-semibold text-slate-700 mb-1">ፍለጋ (Case / Keyword)</label>
+          <input
+            id="filterSearch"
+            type="text"
+            placeholder="DBHS-..., grade, note..."
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white"
+          />
+        </div>
+        <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 py-1 sm:pb-2 cursor-pointer w-full sm:w-auto">
+          <input id="filterCounselingOnly" type="checkbox" class="rounded border-slate-300 shrink-0" />
+          <span>ምክር የሚሹ ብቻ (Needs Counseling)</span>
+        </label>
         <button
-          id="refreshDashboardBtn"
+          id="refreshCounselorBtn"
           type="button"
-          class="bg-blue-950 hover:bg-blue-900 text-white text-sm font-semibold px-4 py-2 rounded-lg transition cursor-pointer"
+          class="w-full sm:w-auto bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold px-4 py-2 rounded-lg transition cursor-pointer"
         >
           አድስ • Refresh Cases
         </button>
@@ -342,12 +223,12 @@
 
       <div class="space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-base font-bold text-slate-900">የገቡ ሪፖርቶች • Submitted Reports</h3>
+          <h3 class="text-base font-bold text-slate-900">የምክር እና የድጋፍ ጉዳዮች • Counseling &amp; Support Cases</h3>
           <div class="flex items-center gap-2">
             <button
               type="button"
               data-action="expand-all"
-              class="text-xs font-semibold text-blue-900 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-lg transition cursor-pointer"
+              class="text-xs font-semibold text-emerald-950 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 py-1 rounded-lg transition cursor-pointer"
             >
               ሁሉንም ክፈት • Expand All
             </button>
@@ -360,7 +241,7 @@
             </button>
           </div>
         </div>
-        <div id="reportsContainer" class="space-y-3"></div>
+        <div id="casesContainer" class="space-y-3"></div>
       </div>
     </div>
   </main>
@@ -369,31 +250,30 @@
     const DEFAULT_API_BASE = "https://donbosco-safety-backend.vercel.app";
     const STORAGE_KEYS = {
       apiBase: "dbhs_api_base",
-      directorPass: "dbhs_director_password"
+      counselorPass: "dbhs_counselor_password"
     };
 
-    let directorPassword = sessionStorage.getItem(STORAGE_KEYS.directorPass) || "";
-    const decryptedReportsMap = {};
-    const expandedReportsMap = {};
+    let counselorPassword = sessionStorage.getItem(STORAGE_KEYS.counselorPass) || "";
+    const expandedCasesMap = {};
 
-    function toggleReportMessage(reportId) {
-      const box = document.getElementById(`report-message-box-${reportId}`);
-      const btn = document.querySelector(`[data-action="toggle-report"][data-report-id="${reportId}"]`);
+    function toggleCaseMessage(reportId) {
+      const box = document.getElementById(`case-message-box-${reportId}`);
+      const btn = document.querySelector(`[data-action="toggle-case"][data-report-id="${reportId}"]`);
       if (!box) return;
       const willOpen = box.classList.contains("hidden");
       box.classList.toggle("hidden", !willOpen);
-      expandedReportsMap[reportId] = willOpen;
+      expandedCasesMap[reportId] = willOpen;
       if (btn) {
         btn.textContent = willOpen ? "መልዕክቱን ደብቅ • Hide Message" : "የተጻፈውን መልዕክት ክፈት • View Full Message";
       }
     }
 
-    function toggleAllReportDetails(openAll) {
-      document.querySelectorAll("[id^='report-message-box-']").forEach((box) => {
-        const id = box.id.replace("report-message-box-", "");
+    function toggleAllCaseDetails(openAll) {
+      document.querySelectorAll("[id^='case-message-box-']").forEach((box) => {
+        const id = box.id.replace("case-message-box-", "");
         box.classList.toggle("hidden", !openAll);
-        expandedReportsMap[id] = openAll;
-        const btn = document.querySelector(`[data-action="toggle-report"][data-report-id="${id}"]`);
+        expandedCasesMap[id] = openAll;
+        const btn = document.querySelector(`[data-action="toggle-case"][data-report-id="${id}"]`);
         if (btn) {
           btn.textContent = openAll ? "መልዕክቱን ደብቅ • Hide Message" : "የተጻፈውን መልዕክት ክፈት • View Full Message";
         }
@@ -431,22 +311,6 @@
         .replace(/'/g, "&#39;");
     }
 
-    function formatDecryptedIdentityHtml(identity, caseCode, auditRecorded) {
-      const idn = identity || {};
-      return `
-        <div class="font-bold text-sm text-amber-950 mb-1">
-          የተገኘ የተማሪ ማንነት • Decrypted Student Identity${caseCode ? ` (${escapeHtml(caseCode)})` : ""}${typeof auditRecorded === "boolean" ? ` • Audit Logged: ${auditRecorded ? "Yes" : "No"}` : ""}
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs text-slate-900">
-          <div><strong>ሙሉ ስም (Full Name):</strong> <span class="font-bold text-blue-950">${escapeHtml(idn.full_name || "—")}</span></div>
-          <div><strong>ክፍል (Grade/Section):</strong> ${escapeHtml(idn.grade_section || "—")}</div>
-          <div><strong>ሚና (Role):</strong> ${escapeHtml(idn.role || "—")}</div>
-          ${idn.student_code ? `<div><strong>መለያ (Student ID):</strong> ${escapeHtml(idn.student_code)}</div>` : ""}
-          ${idn.contact_info ? `<div><strong>መገኛ (Contact):</strong> ${escapeHtml(idn.contact_info)}</div>` : ""}
-        </div>
-      `;
-    }
-
     function showAlert(message, type = "info") {
       const el = document.getElementById("globalAlert");
       if (!el) return;
@@ -458,6 +322,22 @@
       el.className = `rounded-xl border px-4 py-3 text-sm font-medium ${styles[type] || styles.info}`;
       el.textContent = message;
       el.classList.remove("hidden");
+    }
+
+    function copyText(text, label = "Copied") {
+      const val = String(text || "").trim();
+      if (!val) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).catch(() => {});
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = val;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      showAlert(`${label} copied to clipboard.`, "success");
     }
 
     async function apiRequest(path, options = {}) {
@@ -498,13 +378,13 @@
         if (banner) {
           banner.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-emerald-600 mr-1.5"></span>Connected • status: <strong>${escapeHtml(data.status)}</strong> • database_connected: <strong>${escapeHtml(data.database_connected)}</strong>`;
         }
-        if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400";
+        if (dot) dot.className = "w-2 h-2 rounded-full bg-emerald-400";
         if (text) text.textContent = "Online";
       } catch (err) {
         if (banner) {
           banner.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-red-600 mr-1.5"></span>Backend check failed: <span class="text-red-700">${escapeHtml(err.message)}</span>`;
         }
-        if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-red-400";
+        if (dot) dot.className = "w-2 h-2 rounded-full bg-red-400";
         if (text) text.textContent = "Offline";
       }
     }
@@ -514,30 +394,8 @@
       checkHealth();
     });
 
-    document.getElementById("directorLookupForm")?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      try {
-        const data = await apiRequest("/api/director/lookup-token", {
-          method: "POST",
-          headers: { "x-director-password": directorPassword },
-          body: JSON.stringify({
-            token: document.getElementById("lookupTokenInput").value.trim(),
-            reason: document.getElementById("lookupReasonInput").value.trim() || "Director identity verification"
-          })
-        });
-        const idn = data.identity || {};
-        const box = document.getElementById("decryptedIdentityBox");
-        box.innerHTML = formatDecryptedIdentityHtml(idn, data.case_code, data.audit_recorded);
-        box.classList.remove("hidden");
-        showAlert(`Token decrypted • Name: ${idn.full_name || "Unknown"}`, "success");
-        await loadDirectorDashboard();
-      } catch (err) {
-        showAlert(err.message, "error");
-      }
-    });
-
-    async function loadDirectorDashboard() {
-      if (!directorPassword) return;
+    async function loadCounselorDashboard() {
+      if (!counselorPassword) return;
       const params = new URLSearchParams();
       const statusVal = document.getElementById("filterStatus").value;
       const catVal = document.getElementById("filterCategory").value;
@@ -545,21 +403,31 @@
       if (catVal) params.set("category", catVal);
 
       const queryStr = params.toString() ? `?${params.toString()}` : "";
-      const data = await apiRequest(`/api/director/dashboard${queryStr}`, {
+      const data = await apiRequest(`/api/counselor/dashboard${queryStr}`, {
         method: "GET",
-        headers: { "x-director-password": directorPassword }
+        headers: { "x-counselor-password": counselorPassword }
+      });
+
+      const onlyCounseling = Boolean(document.getElementById("filterCounselingOnly")?.checked);
+      const searchTerm = (document.getElementById("filterSearch")?.value || "").trim().toLowerCase();
+      const list = (data.reports || []).filter((r) => {
+        if (onlyCounseling && !(Boolean(r.needs_counseling) || r.category === "HELP")) return false;
+        if (searchTerm) {
+          const hay = `${r.case_code} ${r.category} ${r.linked_grade_section || ""} ${r.details || ""} ${r.counselor_note || ""} ${r.assigned_to || ""}`.toLowerCase();
+          if (!hay.includes(searchTerm)) return false;
+        }
+        return true;
       });
 
       renderSummary(data.summary || {});
-      renderReports(data.reports || []);
-      await loadRosterStudents();
-      document.getElementById("directorConsole").classList.remove("hidden");
-      document.getElementById("directorAuthBadge").textContent = "Unlocked";
-      document.getElementById("directorAuthBadge").className = "text-xs px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 font-semibold";
+      renderCases(list);
+      document.getElementById("counselorConsole").classList.remove("hidden");
+      document.getElementById("counselorAuthBadge").textContent = "Unlocked";
+      document.getElementById("counselorAuthBadge").className = "text-xs px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 font-semibold";
     }
 
-    function setReportActionStatus(reportId, text, tone = "info") {
-      const el = document.getElementById(`r-feedback-${reportId}`);
+    function setCaseActionStatus(reportId, text, tone = "info") {
+      const el = document.getElementById(`c-feedback-${reportId}`);
       if (!el) return;
       const tones = {
         info: "text-slate-600",
@@ -569,90 +437,6 @@
       el.className = `text-xs font-semibold ${tones[tone] || tones.info}`;
       el.textContent = text;
     }
-
-    async function loadRosterStudents() {
-      if (!directorPassword) return;
-      const search = (document.getElementById("rosterSearchInput")?.value || "").trim();
-      const q = search ? `?search=${encodeURIComponent(search)}` : "";
-      const data = await apiRequest(`/api/director/roster${q}`, {
-        method: "GET",
-        headers: { "x-director-password": directorPassword }
-      });
-      const students = data.students || [];
-      const badge = document.getElementById("rosterCountBadge");
-      if (badge) badge.textContent = `${students.length} Student${students.length === 1 ? "" : "s"}`;
-
-      const tbody = document.getElementById("rosterTableBody");
-      if (!tbody) return;
-      if (!students.length) {
-        tbody.innerHTML = `<tr><td colspan="3" class="py-3 px-3 text-slate-500">No students in roster yet (open student registration active until students are added).</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = students
-        .map(
-          (s) => `
-          <tr>
-            <td class="py-2 px-3 font-medium">${escapeHtml(s.full_name)}</td>
-            <td class="py-2 px-3">${escapeHtml(s.grade_section)}</td>
-            <td class="py-2 px-3 text-right">
-              <button
-                type="button"
-                data-action="delete-roster"
-                data-student-id="${escapeHtml(s.id)}"
-                data-student-name="${escapeHtml(s.full_name)}"
-                class="text-red-700 hover:underline font-semibold cursor-pointer"
-              >
-                Remove
-              </button>
-            </td>
-          </tr>`
-        )
-        .join("");
-    }
-
-    document.getElementById("addRosterStudentForm")?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      try {
-        const data = await apiRequest("/api/director/roster", {
-          method: "POST",
-          headers: { "x-director-password": directorPassword },
-          body: JSON.stringify({
-            full_name: document.getElementById("rosterFullName").value.trim(),
-            grade_section: document.getElementById("rosterGradeSection").value.trim()
-          })
-        });
-        document.getElementById("rosterFullName").value = "";
-        document.getElementById("rosterGradeSection").value = "";
-        showAlert(data.message || "Student added to roster.", "success");
-        await loadRosterStudents();
-      } catch (err) {
-        showAlert(err.message, "error");
-      }
-    });
-
-    document.getElementById("bulkRosterForm")?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      try {
-        const data = await apiRequest("/api/director/roster/bulk", {
-          method: "POST",
-          headers: { "x-director-password": directorPassword },
-          body: JSON.stringify({ lines: document.getElementById("bulkRosterLines").value })
-        });
-        document.getElementById("bulkRosterLines").value = "";
-        showAlert(data.message || "Bulk roster import completed.", "success");
-        await loadRosterStudents();
-      } catch (err) {
-        showAlert(err.message, "error");
-      }
-    });
-
-    document.getElementById("refreshRosterBtn")?.addEventListener("click", () => {
-      loadRosterStudents().catch((err) => showAlert(err.message, "error"));
-    });
-
-    document.getElementById("rosterSearchInput")?.addEventListener("input", () => {
-      loadRosterStudents().catch((err) => showAlert(err.message, "error"));
-    });
 
     function renderSummary(summary) {
       const cards = [
@@ -676,10 +460,10 @@
         .join("");
     }
 
-    function renderReports(reports) {
-      const container = document.getElementById("reportsContainer");
+    function renderCases(reports) {
+      const container = document.getElementById("casesContainer");
       if (!reports.length) {
-        container.innerHTML = `<div class="bg-white rounded-xl border border-slate-200 p-5 text-sm text-slate-500">No reports match the selected filter.</div>`;
+        container.innerHTML = `<div class="bg-white rounded-xl border border-slate-200 p-5 text-sm text-slate-500">No cases match the selected filter.</div>`;
         return;
       }
       container.innerHTML = reports
@@ -689,9 +473,12 @@
             .map((st) => `<option value="${st}" ${r.status === st ? "selected" : ""}>${st}</option>`)
             .join("");
 
+          const childLabel = r.show_child_name && r.child_name
+            ? `<span class="text-xs px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-semibold">Child: ${escapeHtml(r.child_name)}</span>`
+            : `<span class="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-600">Child Name: Hidden / N/A</span>`;
+
           const contactSummary = [r.counselor_contact_method, r.counselor_contact_detail].filter(Boolean).join(" • ");
-          const cachedIdentity = decryptedReportsMap[r.id];
-          const isExpanded = expandedReportsMap[r.id] !== false;
+          const isExpanded = expandedCasesMap[r.id] !== false;
           const rawDetails = String(r.details || "").trim();
           const previewSnippet = rawDetails.length > 90 ? `${rawDetails.slice(0, 90)}...` : rawDetails;
           const isOnHold = r.status === "ON_HOLD" || String(r.group_tag || "").startsWith("HOLD");
@@ -699,68 +486,68 @@
           return `
             <div class="bg-white rounded-xl border ${isOnHold ? "border-amber-400 bg-amber-50/20" : "border-slate-200"} p-4 shadow-sm space-y-3 overflow-hidden">
               <div
-                data-action="toggle-report"
+                data-action="toggle-case"
                 data-report-id="${escapeHtml(r.id)}"
                 class="flex flex-wrap items-center justify-between gap-2 cursor-pointer rounded-lg p-1.5 -m-1.5 hover:bg-slate-50 transition"
               >
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="font-mono font-bold text-sm text-blue-950">${escapeHtml(r.case_code)}</span>
+                  <span class="font-mono font-bold text-sm text-emerald-950">${escapeHtml(r.case_code)}</span>
                   <span class="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-semibold">${escapeHtml(r.source_type)}</span>
                   <span class="text-xs px-2 py-0.5 rounded bg-blue-100 text-blue-950 font-semibold">${escapeHtml(r.category)}</span>
                   <span class="text-xs px-2 py-0.5 rounded bg-amber-100 text-amber-950 font-semibold">Urgency: ${escapeHtml(r.urgency)}</span>
                   ${isOnHold ? `<span class="text-xs px-2 py-0.5 rounded bg-amber-500 text-white font-semibold">ON HOLD</span>` : ""}
                   ${r.group_tag ? `<span class="text-xs px-2 py-0.5 rounded bg-purple-100 text-purple-900 font-semibold">Group: ${escapeHtml(r.group_tag)}</span>` : ""}
-                  ${r.needs_counseling ? `<span class="text-xs px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-semibold">Needs Counseling</span>` : ""}
-                  ${r.child_name ? `<span class="text-xs px-2 py-0.5 rounded bg-indigo-100 text-indigo-950 font-semibold">Child: ${escapeHtml(r.child_name)} (${r.show_child_name ? "Shown" : "Private"})</span>` : ""}
+                  ${r.needs_counseling ? `<span class="text-xs px-2 py-0.5 rounded bg-emerald-600 text-white font-semibold">Counseling Requested</span>` : ""}
+                  ${childLabel}
                   ${r.linked_grade_section ? `<span class="text-xs text-slate-600">Grade: <strong>${escapeHtml(r.linked_grade_section)}</strong></span>` : ""}
                 </div>
                 <button
                   type="button"
-                  data-action="toggle-report"
+                  data-action="toggle-case"
                   data-report-id="${escapeHtml(r.id)}"
-                  class="text-xs font-semibold text-blue-900 hover:underline shrink-0 cursor-pointer"
+                  class="text-xs font-semibold text-emerald-900 hover:underline shrink-0 cursor-pointer"
                 >
                   ${isExpanded ? "መልዕክቱን ደብቅ • Hide Message" : "የተጻፈውን መልዕክት ክፈት • View Full Message"}
                 </button>
               </div>
 
-              ${!isExpanded && previewSnippet ? `<div data-action="toggle-report" data-report-id="${escapeHtml(r.id)}" class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 cursor-pointer break-words"><strong>የተጻፈው ጭምቅ ሀሳብ:</strong> ${escapeHtml(previewSnippet)}</div>` : ""}
+              ${!isExpanded && previewSnippet ? `<div data-action="toggle-case" data-report-id="${escapeHtml(r.id)}" class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 cursor-pointer break-words"><strong>የተጻፈው ጭምቅ ሀሳብ:</strong> ${escapeHtml(previewSnippet)}</div>` : ""}
 
-              <div id="report-message-box-${r.id}" class="${isExpanded ? "" : "hidden "}rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2">
-                ${contactSummary ? `<div class="text-xs text-blue-950 bg-blue-50 border border-blue-100 rounded-lg px-3 py-1.5 break-words"><strong>የመገናኛ መንገድ (Preferred Contact):</strong> ${escapeHtml(contactSummary)}</div>` : ""}
+              <div id="case-message-box-${r.id}" class="${isExpanded ? "" : "hidden "}rounded-xl bg-emerald-50/40 border border-emerald-200 p-3.5 space-y-2">
+                ${contactSummary ? `<div class="text-xs text-emerald-900 bg-emerald-50 border border-emerald-100 rounded-lg px-3 py-1.5 break-words"><strong>Preferred Counselor Contact:</strong> ${escapeHtml(contactSummary)}</div>` : ""}
                 <p class="text-sm text-slate-900 whitespace-pre-line break-words leading-relaxed bg-white border border-slate-200 rounded-lg p-3">${escapeHtml(rawDetails || "No message details provided.")}</p>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 pt-2 border-t border-slate-100">
                 <div>
                   <label class="block text-[11px] font-semibold text-slate-600 mb-1">Status</label>
-                  <select id="status-${r.id}" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs bg-white">
+                  <select id="c-status-${r.id}" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs bg-white">
                     ${optionsHtml}
                   </select>
                 </div>
                 <div>
                   <label class="block text-[11px] font-semibold text-slate-600 mb-1">Group / Similar Tag</label>
-                  <input id="group-${r.id}" type="text" value="${escapeHtml(r.group_tag || "")}" placeholder="e.g. Lunch-Rumor-1" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs" />
+                  <input id="c-group-${r.id}" type="text" value="${escapeHtml(r.group_tag || "")}" placeholder="e.g. Lunch-Rumor-1" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs" />
                 </div>
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Assigned To</label>
-                  <input id="assign-${r.id}" type="text" value="${escapeHtml(r.assigned_to || "")}" placeholder="Counselor or coordinator..." class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs" />
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Assigned Counselor / Coordinator</label>
+                  <input id="c-assign-${r.id}" type="text" value="${escapeHtml(r.assigned_to || "")}" placeholder="Counselor or coordinator name..." class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs" />
                 </div>
                 <div class="sm:col-span-2 lg:col-span-2">
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Counselor / Director Note</label>
-                  <input id="note-${r.id}" type="text" value="${escapeHtml(r.counselor_note || "")}" placeholder="Add follow-up or counselor note..." class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs" />
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Counseling / Follow-Up Note</label>
+                  <input id="c-note-${r.id}" type="text" value="${escapeHtml(r.counselor_note || "")}" placeholder="Add counseling session or follow-up note..." class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs" />
                 </div>
               </div>
 
               <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2">
                 <button
                   type="button"
-                  data-action="save-report"
+                  data-action="save-case"
                   data-report-id="${escapeHtml(r.id)}"
                   class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition cursor-pointer touch-manipulation"
                 >
                   <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                  <span>Save Status &amp; Note</span>
+                  <span>Save Counseling Update</span>
                 </button>
                 <button
                   type="button"
@@ -783,47 +570,26 @@
                   <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
                   <span>Chat / Follow-Up</span>
                 </button>
-                ${
-                  r.has_student_token
-                    ? `<button
-                        type="button"
-                        data-action="decrypt-report"
-                        data-report-id="${escapeHtml(r.id)}"
-                        data-case-code="${escapeHtml(r.case_code)}"
-                        class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-amber-600 hover:bg-amber-700 active:scale-[0.99] text-white text-xs font-semibold px-3.5 py-2.5 rounded-lg transition cursor-pointer touch-manipulation"
-                      >
-                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
-                        <span>Decrypt Student Token</span>
-                      </button>`
-                    : ""
-                }
-                <span id="r-feedback-${r.id}" class="text-xs font-semibold text-slate-500"></span>
+                <span id="c-feedback-${r.id}" class="text-xs font-semibold text-slate-500"></span>
               </div>
 
               <!-- Two-Way Anonymous Chat Drawer -->
-              <div id="thread-box-${r.id}" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
-                <div id="thread-msgs-${r.id}" class="space-y-1.5 max-h-48 overflow-y-auto text-xs">
+              <div id="c-thread-box-${r.id}" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
+                <div id="c-thread-msgs-${r.id}" class="space-y-1.5 max-h-48 overflow-y-auto text-xs">
                   <div class="text-slate-400">Loading messages...</div>
                 </div>
                 <div class="flex flex-col sm:flex-row gap-2">
-                  <input id="thread-input-${r.id}" type="text" placeholder="Reply anonymously to ${escapeHtml(r.case_code)}..." class="flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs" />
+                  <input id="c-thread-input-${r.id}" type="text" placeholder="Reply anonymously to ${escapeHtml(r.case_code)}..." class="flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs" />
                   <button
                     type="button"
                     data-action="send-thread-reply"
                     data-report-id="${escapeHtml(r.id)}"
                     data-case-code="${escapeHtml(r.case_code)}"
-                    class="w-full sm:w-auto bg-blue-950 hover:bg-blue-900 text-white text-xs font-semibold px-3 py-2 rounded-lg cursor-pointer"
+                    class="w-full sm:w-auto bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold px-3.5 py-2 rounded-lg cursor-pointer"
                   >
                     Send
                   </button>
                 </div>
-              </div>
-
-              <div
-                id="card-identity-${r.id}"
-                class="${cachedIdentity ? "" : "hidden "}rounded-xl bg-amber-50 border border-amber-300 p-3 text-xs text-amber-950 break-words"
-              >
-                ${cachedIdentity ? formatDecryptedIdentityHtml(cachedIdentity, r.case_code) : ""}
               </div>
             </div>
           `;
@@ -838,50 +604,40 @@
 
       if (action === "toggle-guide") return toggleGuide();
       if (action === "toggle-api") return toggleApiSettings();
-      if (action === "expand-all") return toggleAllReportDetails(true);
-      if (action === "collapse-all") return toggleAllReportDetails(false);
+      if (action === "expand-all") return toggleAllCaseDetails(true);
+      if (action === "collapse-all") return toggleAllCaseDetails(false);
 
-      if (action === "toggle-report") {
-        const reportId = el.dataset.reportId;
-        if (reportId) toggleReportMessage(reportId);
+      if (action === "copy-case") {
+        e.stopPropagation();
+        copyText(el.dataset.caseCode || "", "Case code");
         return;
       }
 
-      if (action === "delete-roster") {
-        const studentId = el.dataset.studentId;
-        const studentName = el.dataset.studentName || "student";
-        try {
-          await apiRequest(`/api/director/roster/${studentId}`, {
-            method: "DELETE",
-            headers: { "x-director-password": directorPassword }
-          });
-          showAlert(`Removed ${studentName} from school roster.`, "info");
-          await loadRosterStudents();
-        } catch (err) {
-          showAlert(err.message, "error");
-        }
+      if (action === "toggle-case") {
+        const reportId = el.dataset.reportId;
+        if (reportId) toggleCaseMessage(reportId);
         return;
       }
 
-      if (action === "save-report") {
+      if (action === "save-case") {
         const reportId = el.dataset.reportId;
-        const status = document.getElementById(`status-${reportId}`).value;
-        const group_tag = document.getElementById(`group-${reportId}`)?.value || "";
-        const assigned_to = document.getElementById(`assign-${reportId}`).value;
-        const counselor_note = document.getElementById(`note-${reportId}`).value;
+        const status = document.getElementById(`c-status-${reportId}`)?.value || "IN_REVIEW";
+        const group_tag = document.getElementById(`c-group-${reportId}`)?.value || "";
+        const assigned_to = document.getElementById(`c-assign-${reportId}`)?.value || "";
+        const counselor_note = document.getElementById(`c-note-${reportId}`)?.value || "";
         el.disabled = true;
-        setReportActionStatus(reportId, "Saving...", "info");
+        setCaseActionStatus(reportId, "Saving...", "info");
         try {
-          await apiRequest(`/api/director/reports/${reportId}`, {
+          await apiRequest(`/api/counselor/reports/${reportId}`, {
             method: "PATCH",
-            headers: { "x-director-password": directorPassword },
+            headers: { "x-counselor-password": counselorPassword },
             body: JSON.stringify({ status, group_tag, assigned_to, counselor_note })
           });
-          setReportActionStatus(reportId, `Saved (${status})`, "success");
-          showAlert(`Updated report #${reportId} to ${status}.`, "success");
-          await loadDirectorDashboard();
+          setCaseActionStatus(reportId, `Saved (${status})`, "success");
+          showAlert(`Updated case #${reportId} to ${status}.`, "success");
+          await loadCounselorDashboard();
         } catch (err) {
-          setReportActionStatus(reportId, err.message, "error");
+          setCaseActionStatus(reportId, err.message, "error");
           showAlert(err.message, "error");
         } finally {
           el.disabled = false;
@@ -893,7 +649,7 @@
         const reportId = el.dataset.reportId;
         const currentlyHeld = el.dataset.isHeld === "true";
         const nextStatus = currentlyHeld ? "IN_REVIEW" : "ON_HOLD";
-        const groupInput = document.getElementById(`group-${reportId}`);
+        const groupInput = document.getElementById(`c-group-${reportId}`);
         let group_tag = (groupInput?.value || "").trim();
         if (!currentlyHeld && !group_tag) {
           group_tag = "HOLD-SIMILAR";
@@ -902,32 +658,34 @@
           group_tag = "";
           if (groupInput) groupInput.value = "";
         }
-        const assigned_to = document.getElementById(`assign-${reportId}`)?.value || "";
-        const counselor_note = document.getElementById(`note-${reportId}`)?.value || "";
+        const assigned_to = document.getElementById(`c-assign-${reportId}`)?.value || "";
+        const counselor_note = document.getElementById(`c-note-${reportId}`)?.value || "";
         el.disabled = true;
-        setReportActionStatus(reportId, currentlyHeld ? "Releasing hold..." : "Putting on hold...", "info");
+        setCaseActionStatus(reportId, currentlyHeld ? "Releasing hold..." : "Putting on hold...", "info");
         try {
-          await apiRequest(`/api/director/reports/${reportId}`, {
+          await apiRequest(`/api/counselor/reports/${reportId}`, {
             method: "PATCH",
-            headers: { "x-director-password": directorPassword },
+            headers: { "x-counselor-password": counselorPassword },
             body: JSON.stringify({ status: nextStatus, group_tag, assigned_to, counselor_note })
           });
-          setReportActionStatus(reportId, currentlyHeld ? "Hold released" : "On hold", "success");
-          showAlert(`Report #${reportId} set to ${nextStatus}.`, "success");
-          await loadDirectorDashboard();
+          setCaseActionStatus(reportId, currentlyHeld ? "Hold released" : "On hold", "success");
+          showAlert(`Case #${reportId} set to ${nextStatus}.`, "success");
+          await loadCounselorDashboard();
         } catch (err) {
+          // Fallback if backend DB check constraint still rejects ON_HOLD
           try {
+            const fallbackStatus = currentlyHeld ? "IN_REVIEW" : "IN_REVIEW";
             const fallbackTag = currentlyHeld ? group_tag : (group_tag || "ON_HOLD");
-            await apiRequest(`/api/director/reports/${reportId}`, {
+            await apiRequest(`/api/counselor/reports/${reportId}`, {
               method: "PATCH",
-              headers: { "x-director-password": directorPassword },
-              body: JSON.stringify({ status: "IN_REVIEW", group_tag: fallbackTag, assigned_to, counselor_note })
+              headers: { "x-counselor-password": counselorPassword },
+              body: JSON.stringify({ status: fallbackStatus, group_tag: fallbackTag, assigned_to, counselor_note })
             });
-            setReportActionStatus(reportId, currentlyHeld ? "Hold cleared" : "Tagged ON_HOLD", "success");
-            showAlert(`Report #${reportId} marked as ${currentlyHeld ? "IN_REVIEW" : "ON_HOLD (group tag)"}.`, "success");
-            await loadDirectorDashboard();
+            setCaseActionStatus(reportId, currentlyHeld ? "Hold cleared" : "Tagged ON_HOLD", "success");
+            showAlert(`Case #${reportId} marked as ${currentlyHeld ? "IN_REVIEW" : "ON_HOLD (group tag)"}.`, "success");
+            await loadCounselorDashboard();
           } catch (fallbackErr) {
-            setReportActionStatus(reportId, fallbackErr.message || err.message, "error");
+            setCaseActionStatus(reportId, fallbackErr.message || err.message, "error");
             showAlert(fallbackErr.message || err.message, "error");
           }
         } finally {
@@ -939,21 +697,21 @@
       if (action === "toggle-thread") {
         const reportId = el.dataset.reportId;
         const caseCode = el.dataset.caseCode;
-        const box = document.getElementById(`thread-box-${reportId}`);
-        const list = document.getElementById(`thread-msgs-${reportId}`);
+        const box = document.getElementById(`c-thread-box-${reportId}`);
+        const list = document.getElementById(`c-thread-msgs-${reportId}`);
         if (!box || !list) return;
         const willOpen = box.classList.contains("hidden");
         box.classList.toggle("hidden", !willOpen);
-        setReportActionStatus(reportId, willOpen ? "Chat opened" : "", "info");
+        setCaseActionStatus(reportId, willOpen ? "Chat opened" : "", "info");
         if (willOpen) {
           try {
             const data = await apiRequest(`/api/thread/${encodeURIComponent(caseCode)}`, {
               method: "GET",
-              headers: { "x-director-password": directorPassword }
+              headers: { "x-counselor-password": counselorPassword }
             });
             const msgs = data.messages || [];
             list.innerHTML = msgs.length
-              ? msgs.map((m) => `<div class="p-2 rounded-lg border ${m.sender_role === "DIRECTOR" || m.sender_role === "COUNSELOR" ? "bg-blue-50 border-blue-200 ml-6" : "bg-white border-slate-200 mr-6"}"><span class="block text-[10px] font-bold text-slate-600">${escapeHtml(m.sender_role)} • ${escapeHtml(m.created_at || "")}</span><span>${escapeHtml(m.message)}</span></div>`).join("")
+              ? msgs.map((m) => `<div class="p-2 rounded-lg border ${m.sender_role === "DIRECTOR" || m.sender_role === "COUNSELOR" ? "bg-emerald-50 border-emerald-200 ml-6" : "bg-white border-slate-200 mr-6"}"><span class="block text-[10px] font-bold text-slate-600">${escapeHtml(m.sender_role)} • ${escapeHtml(m.created_at || "")}</span><span>${escapeHtml(m.message)}</span></div>`).join("")
               : `<div class="text-slate-500">No follow-up messages yet.</div>`;
           } catch (err) {
             list.innerHTML = `<div class="text-red-700">${escapeHtml(err.message)}</div>`;
@@ -965,14 +723,14 @@
       if (action === "send-thread-reply") {
         const reportId = el.dataset.reportId;
         const caseCode = el.dataset.caseCode;
-        const input = document.getElementById(`thread-input-${reportId}`);
-        const list = document.getElementById(`thread-msgs-${reportId}`);
+        const input = document.getElementById(`c-thread-input-${reportId}`);
+        const list = document.getElementById(`c-thread-msgs-${reportId}`);
         const msg = (input?.value || "").trim();
         if (!msg) return;
         try {
           const data = await apiRequest("/api/thread/reply", {
             method: "POST",
-            headers: { "x-director-password": directorPassword },
+            headers: { "x-counselor-password": counselorPassword },
             body: JSON.stringify({ case_code: caseCode, message: msg })
           });
           input.value = "";
@@ -980,98 +738,63 @@
           if (list) {
             if (list.textContent.includes("No follow-up messages yet.")) list.innerHTML = "";
             const div = document.createElement("div");
-            div.className = "p-2 rounded-lg border bg-blue-50 border-blue-200 ml-6";
+            div.className = "p-2 rounded-lg border bg-emerald-50 border-emerald-200 ml-6";
             div.innerHTML = `<span class="block text-[10px] font-bold text-slate-600">${escapeHtml(m.sender_role)} • ${escapeHtml(m.created_at || "")}</span><span>${escapeHtml(m.message)}</span>`;
             list.appendChild(div);
             list.scrollTop = list.scrollHeight;
           }
-          setReportActionStatus(reportId, "Reply sent", "success");
         } catch (err) {
-          setReportActionStatus(reportId, err.message, "error");
           showAlert(err.message, "error");
-        }
-        return;
-      }
-
-      if (action === "decrypt-report") {
-        const reportId = Number(el.dataset.reportId);
-        const caseCode = el.dataset.caseCode || "";
-        el.disabled = true;
-        setReportActionStatus(reportId, "Decrypting...", "info");
-        try {
-          const data = await apiRequest("/api/director/decrypt-token", {
-            method: "POST",
-            headers: { "x-director-password": directorPassword },
-            body: JSON.stringify({
-              report_id: reportId,
-              reason: "Authorized director safety/counseling review"
-            })
-          });
-          const idn = data.student_identity || {};
-          decryptedReportsMap[reportId] = idn;
-          const cardBox = document.getElementById(`card-identity-${reportId}`);
-          if (cardBox) {
-            cardBox.innerHTML = formatDecryptedIdentityHtml(idn, data.case_code || caseCode, data.audit_recorded);
-            cardBox.classList.remove("hidden");
-          }
-          const topBox = document.getElementById("decryptedIdentityBox");
-          if (topBox) {
-            topBox.innerHTML = formatDecryptedIdentityHtml(idn, data.case_code || caseCode, data.audit_recorded);
-            topBox.classList.remove("hidden");
-          }
-          setReportActionStatus(reportId, `Decrypted: ${idn.full_name || "OK"}`, "success");
-          showAlert(`Decrypted ${data.case_code || caseCode}: ${idn.full_name || "Unknown"}`, "success");
-          await loadDirectorDashboard();
-        } catch (err) {
-          setReportActionStatus(reportId, err.message, "error");
-          showAlert(err.message, "error");
-        } finally {
-          el.disabled = false;
         }
       }
     });
 
-    document.getElementById("directorLoginForm")?.addEventListener("submit", async (e) => {
+    document.getElementById("counselorLoginForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const pwd = document.getElementById("directorPasswordInput").value;
+      const pwd = document.getElementById("counselorPasswordInput").value;
       try {
-        await apiRequest("/api/director/login", { method: "POST", body: JSON.stringify({ password: pwd }) });
-        directorPassword = pwd;
-        sessionStorage.setItem(STORAGE_KEYS.directorPass, pwd);
-        document.getElementById("directorPasswordInput").value = "";
-        showAlert("Director dashboard unlocked.", "success");
-        await loadDirectorDashboard();
+        await apiRequest("/api/counselor/login", { method: "POST", body: JSON.stringify({ password: pwd }) });
+        counselorPassword = pwd;
+        sessionStorage.setItem(STORAGE_KEYS.counselorPass, pwd);
+        document.getElementById("counselorPasswordInput").value = "";
+        showAlert("Counselor & coordinator console unlocked.", "success");
+        await loadCounselorDashboard();
       } catch (err) {
         showAlert(err.message, "error");
       }
     });
 
-    document.getElementById("directorLockBtn")?.addEventListener("click", () => {
-      directorPassword = "";
-      sessionStorage.removeItem(STORAGE_KEYS.directorPass);
-      document.getElementById("directorConsole").classList.add("hidden");
-      document.getElementById("decryptedIdentityBox").classList.add("hidden");
-      document.getElementById("directorAuthBadge").textContent = "Locked";
-      document.getElementById("directorAuthBadge").className = "text-xs px-2.5 py-1 rounded-full bg-slate-200 text-slate-800 font-semibold";
-      showAlert("Director dashboard locked.", "info");
+    document.getElementById("counselorLockBtn")?.addEventListener("click", () => {
+      counselorPassword = "";
+      sessionStorage.removeItem(STORAGE_KEYS.counselorPass);
+      document.getElementById("counselorConsole").classList.add("hidden");
+      document.getElementById("counselorAuthBadge").textContent = "Locked";
+      document.getElementById("counselorAuthBadge").className = "text-xs px-2.5 py-1 rounded-full bg-slate-200 text-slate-800 font-semibold";
+      showAlert("Counselor & coordinator console locked.", "info");
     });
 
-    document.getElementById("refreshDashboardBtn")?.addEventListener("click", () => {
-      loadDirectorDashboard().catch((err) => showAlert(err.message, "error"));
+    document.getElementById("refreshCounselorBtn")?.addEventListener("click", () => {
+      loadCounselorDashboard().catch((err) => showAlert(err.message, "error"));
     });
     document.getElementById("filterStatus")?.addEventListener("change", () => {
-      loadDirectorDashboard().catch((err) => showAlert(err.message, "error"));
+      loadCounselorDashboard().catch((err) => showAlert(err.message, "error"));
     });
     document.getElementById("filterCategory")?.addEventListener("change", () => {
-      loadDirectorDashboard().catch((err) => showAlert(err.message, "error"));
+      loadCounselorDashboard().catch((err) => showAlert(err.message, "error"));
+    });
+    document.getElementById("filterCounselingOnly")?.addEventListener("change", () => {
+      loadCounselorDashboard().catch((err) => showAlert(err.message, "error"));
+    });
+    document.getElementById("filterSearch")?.addEventListener("input", () => {
+      loadCounselorDashboard().catch((err) => showAlert(err.message, "error"));
     });
 
     setApiBase(getApiBase());
     checkHealth();
-    if (directorPassword) {
-      loadDirectorDashboard().catch(() => {
-        directorPassword = "";
-        sessionStorage.removeItem(STORAGE_KEYS.directorPass);
+    if (counselorPassword) {
+      loadCounselorDashboard().catch(() => {
+        counselorPassword = "";
+        sessionStorage.removeItem(STORAGE_KEYS.counselorPass);
       });
     }
   </script>
