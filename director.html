@@ -387,22 +387,6 @@
         btn.textContent = willOpen ? "መልዕክቱን ደብቅ • Hide Message" : "የተጻፈውን መልዕክት ክፈት • View Full Message";
       }
     }
-  </script>
-  <style>
-    html, body {
-      overflow-x: hidden;
-      max-width: 100%;
-      width: 100%;
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-    }
-    *, *::before, *::after {
-      box-sizing: border-box;
-      min-width: 0;
-    }
-  </style>
-</head>
-<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
 
     function toggleAllReportDetails(openAll) {
       document.querySelectorAll("[id^='report-message-box-']").forEach((box) => {
