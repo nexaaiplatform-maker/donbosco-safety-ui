@@ -142,17 +142,17 @@
             <button type="button" data-action="export-json" class="px-2.5 py-1.5 rounded-lg bg-blue-950 hover:bg-blue-900 text-white font-semibold cursor-pointer">Export JSON</button>
             <button type="button" data-action="export-csv" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold cursor-pointer">Export CSV</button>
             <button id="runAiAnalysisBtn" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white font-semibold cursor-pointer">AI Analysis</button>
-          </div>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
-          <input
-            id="querySyntaxInput"
-            type="text"
-            placeholder='Query: role:STUDENT status:NEW urgency:HIGH grade:12A action:REVOKE revoked:true "phrase"'
-            class="md:col-span-2 rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-slate-900"
-          />
-          <input id="dateFromInput" type="date" class="rounded-lg border border-slate-300 px-2.5 py-2 text-xs" />
-          <input id="dateToInput" type="date" class="rounded-lg border border-slate-300 px-2.5 py-2 text-xs" />
+        <div id="revealedTokenBox" class="hidden rounded-lg bg-amber-50 border border-amber-300 p-3 text-xs font-mono text-amber-950 break-all flex items-start justify-between gap-2">
+          <span id="revealedTokenText" class="flex-1"></span>
+          <button
+            type="button"
+            data-action="copy-revealed-token"
+            title="Copy token"
+            class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded bg-amber-200 hover:bg-amber-300 text-amber-950 font-sans font-semibold text-xs cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            Copy
+          </button>
         </div>
       </div>
 
@@ -376,27 +376,23 @@
         </div>
 
         <form id="testerSubmitForm" class="space-y-3">
-          <textarea
-            id="testerTokenInput"
-            rows="3"
-            required
-            placeholder="Paste student or parent encrypted token here (or click Load Tester above)..."
-            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono break-all focus:outline-none focus:ring-2 focus:ring-slate-900"
-          ></textarea>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <select id="testerCategorySelect" class="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
-              <option value="HELP">HELP</option>
-              <option value="BULLYING">BULLYING</option>
-              <option value="DRUGS">DRUGS</option>
-              <option value="SAFETY">SAFETY</option>
-              <option value="PARENT_CONCERN">PARENT_CONCERN</option>
-            </select>
-            <select id="testerUrgencySelect" class="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
-              <option value="LOW">LOW</option>
-              <option value="NORMAL" selected>NORMAL</option>
-              <option value="HIGH">HIGH</option>
-            </select>
+          <div class="relative">
+            <textarea
+              id="testerTokenInput"
+              rows="3"
+              required
+              placeholder="Paste student/parent token OR type student full name (e.g., Selamawit Tadesse)..."
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 pr-20 text-xs font-mono break-all focus:outline-none focus:ring-2 focus:ring-slate-900"
+            ></textarea>
+            <button
+              type="button"
+              data-action="copy-tester-token"
+              title="Copy token"
+              class="absolute top-2 right-2 inline-flex items-center gap-1 px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-[11px] font-sans font-semibold cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              Copy
+            </button>
           </div>
 
           <textarea
@@ -999,39 +995,41 @@
         URL.revokeObjectURL(url);
         return;
       }
-      if (action === "export-csv") {
-        const rows = lastExportPayload.reports || [];
-        const header = ["case_code", "source_type", "category", "urgency", "status", "created_at"];
-        const lines = [header.join(",")].concat(
-          rows.map((r) => header.map((h) => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(","))
-        );
-        const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "donbosco-reports-export.csv";
-        a.click();
-        URL.revokeObjectURL(url);
-        return;
-      }
-      if (action === "use-person-token") {
-        const p = peopleCache[el.dataset.personId];
-        if (p && p.encrypted_token) {
-          document.getElementById("testerTokenInput").value = p.encrypted_token;
-          document.getElementById("testerTokenInput").scrollIntoView({ behavior: "smooth", block: "center" });
-          showAlert(`Loaded token for ${p.full_name} into Reviewer Tester.`, "info");
+
+      function copyToClipboard(text, label = "Token") {
+        const val = String(text || "").trim();
+        if (!val) return showAlert(`No ${label.toLowerCase()} to copy.`, "info");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).catch(() => {});
         } else {
-          showAlert("Full token is only available to Directors.", "error");
+          const ta = document.createElement("textarea");
+          ta.value = val;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
         }
-        return;
+        showAlert(`${label} copied to clipboard.`, "success");
       }
+
       if (action === "reveal-person-token") {
         const p = peopleCache[el.dataset.personId];
         const box = document.getElementById("revealedTokenBox");
-        if (p && p.encrypted_token && box) {
-          box.textContent = `${p.full_name}: ${p.encrypted_token}`;
+        const txt = document.getElementById("revealedTokenText");
+        if (p && p.encrypted_token && box && txt) {
+          txt.textContent = `${p.full_name}: ${p.encrypted_token}`;
+          box.dataset.token = p.encrypted_token;
           box.classList.remove("hidden");
         }
+        return;
+      }
+      if (action === "copy-revealed-token") {
+        const box = document.getElementById("revealedTokenBox");
+        copyToClipboard(box?.dataset.token || "", "Token");
+        return;
+      }
+      if (action === "copy-tester-token") {
+        copyToClipboard(document.getElementById("testerTokenInput")?.value || "", "Token");
         return;
       }
       if (action === "toggle-revoke") {
