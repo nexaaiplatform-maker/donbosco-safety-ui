@@ -199,10 +199,18 @@
 
       <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-base font-bold">Full Reports Inspector</h3>
-          <div class="flex gap-2">
-            <input id="reportsSearchInput" type="text" placeholder="Search case code or details..." class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs" />
-            <button id="refreshReportsBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold cursor-pointer">Refresh</button>
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Full Reports Inspector &amp; Student Search</h3>
+            <p class="text-xs text-slate-500">Search by student name, case/token ID (e.g., DBHS-...), category, or keyword. Click a result to open the detail drawer.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <input
+              id="reportsSearchInput"
+              type="text"
+              placeholder="Search student name, DBHS-..., category, or keyword..."
+              class="w-64 sm:w-80 rounded-lg border border-slate-300 px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-blue-900"
+            />
+            <button id="refreshReportsBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer transition">Refresh</button>
           </div>
         </div>
         <div id="fullReportsContainer" class="space-y-3"></div>
@@ -214,8 +222,7 @@
           <span id="testerStatusBadge" class="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold">Checking...</span>
         </div>
         <form id="testerSubmitForm" class="space-y-2.5 text-xs">
-          <textarea id="testerTokenInput" rows="2" required placeholder="Bound token..." class="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono"></textarea>
-          <input id="testerDeviceInput" type="text" required placeholder="Device binding ID..." class="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono" />
+          <textarea id="testerTokenInput" rows="2" required placeholder="Bound token (no phone / device ID required)..." class="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono break-all focus:outline-none focus:ring-2 focus:ring-slate-900"></textarea>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <select id="testerCategoryInput" class="rounded-lg border border-slate-300 px-3 py-2 bg-white">
               <option value="HELP">HELP</option>
@@ -229,12 +236,28 @@
               <option value="HIGH">HIGH</option>
             </select>
           </div>
-          <textarea id="testerDetailsInput" rows="2" required placeholder="Test report details..." class="w-full rounded-lg border border-slate-300 px-3 py-2"></textarea>
-          <button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 text-white font-semibold cursor-pointer">Submit as Token</button>
+          <textarea id="testerDetailsInput" rows="2" required placeholder="Test report details..." class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-slate-900"></textarea>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold cursor-pointer transition">Submit as Token</button>
+            <span id="testerFeedback" class="text-xs font-medium"></span>
+          </div>
         </form>
       </div>
     </section>
   </main>
+
+  <!-- Student / Case Detail Drawer -->
+  <div id="detailDrawerOverlay" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] z-40"></div>
+  <aside id="detailDrawer" class="hidden fixed top-0 right-0 h-full w-full max-w-lg bg-white border-l border-slate-200 shadow-2xl z-50 flex flex-col">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 bg-slate-50">
+      <div>
+        <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Case &amp; Student Detail</p>
+        <h3 id="drawerTitle" class="text-base font-bold text-slate-900">Anonymous</h3>
+      </div>
+      <button id="closeDrawerBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold cursor-pointer transition">Close</button>
+    </div>
+    <div id="drawerBody" class="flex-1 overflow-y-auto p-5 space-y-4 text-xs"></div>
+  </aside>
 
   <script>
     const DEFAULT_API_BASE = "https://donbosco-safety-backend.vercel.app";
@@ -497,19 +520,98 @@
       const data = await apiRequest(`/api/logs/reports${buildDateQuery(extra)}`, { method: "GET", headers: getStaffHeaders() });
       const reports = data.reports || [];
       lastExportPayload.reports = reports;
+      const needle = search.toLowerCase();
+      const filtered = needle
+        ? reports.filter((r) => {
+            const hay = `${r.registered_name || ""} ${r.child_name || ""} ${r.case_code || ""} ${r.category || ""} ${r.details || ""} ${r.linked_grade_section || ""}`.toLowerCase();
+            return hay.includes(needle);
+          })
+        : reports;
       const statuses = ["NEW", "IN_REVIEW", "COUNSELOR_ASSIGNED", "RESOLVED"];
-      document.getElementById("fullReportsContainer").innerHTML = reports.length
-        ? reports.map((r) => `<div class="rounded-xl border border-slate-200 p-4 space-y-2 text-xs">
-            <div class="flex flex-wrap justify-between gap-2"><span class="font-mono font-bold">${escapeHtml(r.case_code)}</span><span>${escapeHtml(r.source_type)} • ${escapeHtml(r.category)} • ${escapeHtml(r.urgency)} • ${escapeHtml(r.status)}</span></div>
-            <p class="whitespace-pre-line text-slate-800">${escapeHtml(r.details || "")}</p>
+      document.getElementById("fullReportsContainer").innerHTML = filtered.length
+        ? filtered.map((r) => {
+            const studentDisplay = r.registered_name || (r.show_child_name && r.child_name ? r.child_name : "") || "Anonymous";
+            return `<div class="rounded-xl border border-slate-200 hover:border-blue-300 bg-white p-4 space-y-2 text-xs transition shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button type="button" data-action="open-drawer" data-report-id="${escapeHtml(r.id)}" class="text-left group cursor-pointer">
+                <span class="font-bold text-slate-900 group-hover:text-blue-900">${escapeHtml(studentDisplay)}</span>
+                <span class="ml-2 font-mono font-bold text-blue-950 bg-blue-50 border border-blue-100 px-1.5 py-0.5 rounded">${escapeHtml(r.case_code)}</span>
+              </button>
+              <span class="text-slate-600">${escapeHtml(r.source_type)} • ${escapeHtml(r.category)} • <strong>${escapeHtml(r.urgency)}</strong> • ${escapeHtml(r.status)}</span>
+            </div>
+            <p class="whitespace-pre-line text-slate-800 bg-slate-50 border border-slate-100 rounded-lg p-2.5">${escapeHtml(r.details || "")}</p>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <select id="lr-status-${escapeHtml(r.id)}" class="rounded-lg border border-slate-300 px-2.5 py-1.5 bg-white">${statuses.map((s) => `<option value="${s}" ${r.status === s ? "selected" : ""}>${s}</option>`).join("")}</select>
               <input id="lr-assign-${escapeHtml(r.id)}" type="text" value="${escapeHtml(r.assigned_to || "")}" placeholder="Assigned to..." class="rounded-lg border border-slate-300 px-2.5 py-1.5" />
               <input id="lr-note-${escapeHtml(r.id)}" type="text" value="${escapeHtml(r.counselor_note || "")}" placeholder="Note..." class="rounded-lg border border-slate-300 px-2.5 py-1.5" />
             </div>
-            <button type="button" data-action="save-report" data-report-id="${escapeHtml(r.id)}" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white font-semibold cursor-pointer">Save</button>
-          </div>`).join("")
-        : `<div class="text-xs text-slate-500">No reports found.</div>`;
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-action="save-report" data-report-id="${escapeHtml(r.id)}" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold cursor-pointer transition">Save</button>
+              <button type="button" data-action="open-drawer" data-report-id="${escapeHtml(r.id)}" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold cursor-pointer transition">Open Details</button>
+              <span id="lr-feedback-${escapeHtml(r.id)}" class="text-xs font-medium"></span>
+            </div>
+          </div>`;
+          }).join("")
+        : `<div class="text-xs text-slate-500 py-4 text-center border border-dashed border-slate-200 rounded-xl">No reports match your search.</div>`;
+    }
+
+    function openDetailDrawer(reportId) {
+      const r = (lastExportPayload.reports || []).find((x) => Number(x.id) === Number(reportId));
+      if (!r) return;
+      const studentDisplay = r.registered_name || (r.show_child_name && r.child_name ? r.child_name : "") || "Anonymous";
+      const statuses = ["NEW", "IN_REVIEW", "COUNSELOR_ASSIGNED", "RESOLVED"];
+      document.getElementById("drawerTitle").textContent = studentDisplay;
+      document.getElementById("drawerBody").innerHTML = `
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-500 font-semibold uppercase tracking-wide text-[10px]">Student</span>
+            <span class="font-bold text-slate-900">${escapeHtml(studentDisplay)}</span>
+          </div>
+          <div class="flex items-start justify-between gap-2">
+            <span class="text-slate-500 font-semibold uppercase tracking-wide text-[10px]">Box / Token ID</span>
+            <span class="font-mono font-bold text-blue-950 break-all text-right">${escapeHtml(r.case_code)}</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-500 font-semibold uppercase tracking-wide text-[10px]">Category / Severity</span>
+            <span class="font-semibold text-slate-900">${escapeHtml(r.category)} • ${escapeHtml(r.urgency)}</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-500 font-semibold uppercase tracking-wide text-[10px]">Timestamp</span>
+            <span class="font-mono text-slate-600">${escapeHtml(r.created_at || "")}</span>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-bold uppercase tracking-wide text-slate-600">Full Report Text</div>
+          <p class="whitespace-pre-line text-sm leading-relaxed text-slate-900 bg-white border border-slate-200 rounded-xl p-3.5">${escapeHtml(r.details || "No details provided.")}</p>
+        </div>
+        <div class="space-y-3 pt-3 border-t border-slate-200">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Status</label>
+            <select id="drawer-status-${escapeHtml(r.id)}" class="w-full rounded-lg border border-slate-300 px-3 py-2 bg-white">
+              ${statuses.map((s) => `<option value="${s}" ${r.status === s ? "selected" : ""}>${s}</option>`).join("")}
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Assignee</label>
+            <input id="drawer-assign-${escapeHtml(r.id)}" type="text" value="${escapeHtml(r.assigned_to || "")}" placeholder="Assign counselor or coordinator..." class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Internal Note</label>
+            <textarea id="drawer-note-${escapeHtml(r.id)}" rows="3" placeholder="Add internal counseling note..." class="w-full rounded-lg border border-slate-300 px-3 py-2">${escapeHtml(r.counselor_note || "")}</textarea>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" data-action="save-drawer-report" data-report-id="${escapeHtml(r.id)}" class="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold cursor-pointer transition">Save Changes</button>
+            <span id="drawer-feedback" class="text-xs font-medium"></span>
+          </div>
+        </div>
+      `;
+      document.getElementById("detailDrawerOverlay").classList.remove("hidden");
+      document.getElementById("detailDrawer").classList.remove("hidden");
+    }
+
+    function closeDetailDrawer() {
+      document.getElementById("detailDrawerOverlay")?.classList.add("hidden");
+      document.getElementById("detailDrawer")?.classList.add("hidden");
     }
 
     async function runAiAnalysis() {
@@ -593,7 +695,7 @@
       if (action === "use-person-token") {
         const p = peopleCache[el.dataset.personId];
         if (p?.encrypted_token) document.getElementById("testerTokenInput").value = p.encrypted_token;
-        showAlert("Loaded token into tester (note: backend still enforces device_binding_id).", "info");
+        showAlert("Loaded token into tester.", "info");
         return;
       }
       if (action === "reveal-person-token") {
@@ -623,51 +725,51 @@
         await apiRequest("/api/logs/people/bulk-revoke", {
           method: "POST",
           headers: { "x-director-password": logsPassword },
-          body: JSON.stringify({ token_ids: ids, revoked, reason: "Bulk reviewer action" })
-        });
-        selectedTokenIds.clear();
-        await Promise.all([loadPeople(), loadLogsOverview()]);
+      if (action === "open-drawer") {
+        openDetailDrawer(Number(el.dataset.reportId));
         return;
       }
-      if (action === "held-action") {
-        const heldId = Number(el.dataset.heldId);
-        const decision = el.dataset.decision;
-        await apiRequest(`/api/logs/watched-submissions/${heldId}/decision`, {
-          method: "POST",
-          headers: getStaffHeaders(),
-          body: JSON.stringify({
-            decision,
-            details: document.getElementById(`held-details-${heldId}`).value,
-            assigned_to: document.getElementById(`held-assign-${heldId}`).value,
-            note: document.getElementById(`held-note-${heldId}`).value
-          })
-        });
-        await Promise.all([loadWatchedSubmissions(), loadSubmissionsFeed(), loadFullReports()]);
-        return;
-      }
-      if (action === "revoke-by-hash") {
-        const match = Object.values(peopleCache).find((p) => p && p.token_hash === el.dataset.tokenHash);
-        if (!match) return showAlert("Refresh People first to locate token ID.", "info");
-        await apiRequest(`/api/logs/people/${match.id}/revoke`, {
-          method: "PATCH",
-          headers: { "x-director-password": logsPassword },
-          body: JSON.stringify({ revoked: true, reason: "Revoked from quarantine" })
-        });
-        await Promise.all([loadPeople(), loadWatchedSubmissions()]);
+      if (action === "save-drawer-report") {
+        const id = Number(el.dataset.reportId);
+        const fb = document.getElementById("drawer-feedback");
+        try {
+          await apiRequest(`/api/logs/reports/${id}`, {
+            method: "PATCH",
+            headers: getStaffHeaders(),
+            body: JSON.stringify({
+              status: document.getElementById(`drawer-status-${id}`).value,
+              assigned_to: document.getElementById(`drawer-assign-${id}`).value,
+              counselor_note: document.getElementById(`drawer-note-${id}`).value
+            })
+          });
+          if (fb) { fb.textContent = "Saved successfully."; fb.className = "text-xs font-semibold text-emerald-700"; }
+          showAlert("Report updated.", "success");
+          await loadFullReports();
+        } catch (err) {
+          if (fb) { fb.textContent = err.message; fb.className = "text-xs font-semibold text-red-700"; }
+          showAlert(err.message, "error");
+        }
         return;
       }
       if (action === "save-report") {
         const id = Number(el.dataset.reportId);
-        await apiRequest(`/api/logs/reports/${id}`, {
-          method: "PATCH",
-          headers: getStaffHeaders(),
-          body: JSON.stringify({
-            status: document.getElementById(`lr-status-${id}`).value,
-            assigned_to: document.getElementById(`lr-assign-${id}`).value,
-            counselor_note: document.getElementById(`lr-note-${id}`).value
-          })
-        });
-        showAlert("Report updated.", "success");
+        const fb = document.getElementById(`lr-feedback-${id}`);
+        try {
+          await apiRequest(`/api/logs/reports/${id}`, {
+            method: "PATCH",
+            headers: getStaffHeaders(),
+            body: JSON.stringify({
+              status: document.getElementById(`lr-status-${id}`).value,
+              assigned_to: document.getElementById(`lr-assign-${id}`).value,
+              counselor_note: document.getElementById(`lr-note-${id}`).value
+            })
+          });
+          if (fb) { fb.textContent = "Saved."; fb.className = "text-xs font-semibold text-emerald-700"; }
+          showAlert("Report updated.", "success");
+        } catch (err) {
+          if (fb) { fb.textContent = err.message; fb.className = "text-xs font-semibold text-red-700"; }
+          showAlert(err.message, "error");
+        }
       }
     });
 
@@ -698,25 +800,30 @@
 
     document.getElementById("testerSubmitForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const fb = document.getElementById("testerFeedback");
       try {
         const data = await apiRequest("/api/logs/submit-as-token", {
           method: "POST",
           headers: getStaffHeaders(),
           body: JSON.stringify({
             token: document.getElementById("testerTokenInput").value.trim(),
-            device_binding_id: document.getElementById("testerDeviceInput").value.trim(),
             category: document.getElementById("testerCategoryInput").value,
             urgency: document.getElementById("testerUrgencyInput").value,
             details: document.getElementById("testerDetailsInput").value.trim()
           })
         });
+        if (fb) { fb.textContent = `Submitted: ${data.report.case_code}`; fb.className = "text-xs font-semibold text-emerald-700"; }
         showAlert(`Tester submitted: ${data.report.case_code}`, "success");
         await Promise.all([loadFullReports(), loadSubmissionsFeed()]);
       } catch (err) {
+        if (fb) { fb.textContent = err.message; fb.className = "text-xs font-semibold text-red-700"; }
         showAlert(err.message, "error");
       }
     });
 
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeDetailDrawer);
+    document.getElementById("detailDrawerOverlay").addEventListener("click", closeDetailDrawer);
+    document.getElementById("reportsSearchInput").addEventListener("input", () => loadFullReports().catch(() => {}));
     document.getElementById("refreshLogsBtn").addEventListener("click", () => loadLogsOverview().catch((e) => showAlert(e.message, "error")));
     document.getElementById("refreshWatchedBtn").addEventListener("click", () => loadWatchedSubmissions().catch((e) => showAlert(e.message, "error")));
     document.getElementById("refreshFeedBtn").addEventListener("click", () => loadSubmissionsFeed().catch((e) => showAlert(e.message, "error")));
