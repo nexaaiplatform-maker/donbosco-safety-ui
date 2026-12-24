@@ -426,6 +426,18 @@
       document.getElementById("counselorAuthBadge").className = "text-xs px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 font-semibold";
     }
 
+    function setCaseActionStatus(reportId, text, tone = "info") {
+      const el = document.getElementById(`c-feedback-${reportId}`);
+      if (!el) return;
+      const tones = {
+        info: "text-slate-600",
+        success: "text-emerald-700",
+        error: "text-red-700"
+      };
+      el.className = `text-xs font-semibold ${tones[tone] || tones.info}`;
+      el.textContent = text;
+    }
+
     function renderSummary(summary) {
       const cards = [
         ["Total", summary.total_reports ?? 0],
@@ -469,9 +481,10 @@
           const isExpanded = expandedCasesMap[r.id] !== false;
           const rawDetails = String(r.details || "").trim();
           const previewSnippet = rawDetails.length > 90 ? `${rawDetails.slice(0, 90)}...` : rawDetails;
+          const isOnHold = r.status === "ON_HOLD" || String(r.group_tag || "").startsWith("HOLD");
 
           return `
-            <div class="bg-white rounded-xl border ${r.status === "ON_HOLD" ? "border-amber-400 bg-amber-50/20" : "border-slate-200"} p-4 shadow-sm space-y-3 overflow-hidden">
+            <div class="bg-white rounded-xl border ${isOnHold ? "border-amber-400 bg-amber-50/20" : "border-slate-200"} p-4 shadow-sm space-y-3 overflow-hidden">
               <div
                 data-action="toggle-case"
                 data-report-id="${escapeHtml(r.id)}"
@@ -482,7 +495,7 @@
                   <span class="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-semibold">${escapeHtml(r.source_type)}</span>
                   <span class="text-xs px-2 py-0.5 rounded bg-blue-100 text-blue-950 font-semibold">${escapeHtml(r.category)}</span>
                   <span class="text-xs px-2 py-0.5 rounded bg-amber-100 text-amber-950 font-semibold">Urgency: ${escapeHtml(r.urgency)}</span>
-                  ${r.status === "ON_HOLD" ? `<span class="text-xs px-2 py-0.5 rounded bg-amber-500 text-white font-semibold">ON HOLD</span>` : ""}
+                  ${isOnHold ? `<span class="text-xs px-2 py-0.5 rounded bg-amber-500 text-white font-semibold">ON HOLD</span>` : ""}
                   ${r.group_tag ? `<span class="text-xs px-2 py-0.5 rounded bg-purple-100 text-purple-900 font-semibold">Group: ${escapeHtml(r.group_tag)}</span>` : ""}
                   ${r.needs_counseling ? `<span class="text-xs px-2 py-0.5 rounded bg-emerald-600 text-white font-semibold">Counseling Requested</span>` : ""}
                   ${childLabel}
@@ -531,28 +544,33 @@
                   type="button"
                   data-action="save-case"
                   data-report-id="${escapeHtml(r.id)}"
-                  class="w-full sm:w-auto bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold px-4 py-2 rounded-lg transition cursor-pointer"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition cursor-pointer touch-manipulation"
                 >
-                  Save Counseling Update
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Save Counseling Update</span>
                 </button>
                 <button
                   type="button"
                   data-action="quick-hold"
                   data-report-id="${escapeHtml(r.id)}"
-                  data-next-status="${r.status === "ON_HOLD" ? "IN_REVIEW" : "ON_HOLD"}"
-                  class="w-full sm:w-auto ${r.status === "ON_HOLD" ? "bg-blue-800 hover:bg-blue-900" : "bg-amber-500 hover:bg-amber-600"} text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer"
+                  data-next-status="${isOnHold ? "IN_REVIEW" : "ON_HOLD"}"
+                  data-is-held="${isOnHold ? "true" : "false"}"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 ${isOnHold ? "bg-blue-800 hover:bg-blue-900" : "bg-amber-500 hover:bg-amber-600"} active:scale-[0.99] text-white text-xs font-semibold px-3.5 py-2.5 rounded-lg transition cursor-pointer touch-manipulation"
                 >
-                  ${r.status === "ON_HOLD" ? "Release Hold" : "Hold / Similar"}
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <span>${isOnHold ? "Release Hold" : "Hold / Similar"}</span>
                 </button>
                 <button
                   type="button"
                   data-action="toggle-thread"
                   data-report-id="${escapeHtml(r.id)}"
                   data-case-code="${escapeHtml(r.case_code)}"
-                  class="w-full sm:w-auto bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-900 active:scale-[0.99] text-white text-xs font-semibold px-3.5 py-2.5 rounded-lg transition cursor-pointer touch-manipulation"
                 >
-                  💬 Chat / Follow-Up
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                  <span>Chat / Follow-Up</span>
                 </button>
+                <span id="c-feedback-${r.id}" class="text-xs font-semibold text-slate-500"></span>
               </div>
 
               <!-- Two-Way Anonymous Chat Drawer -->
@@ -603,40 +621,75 @@
 
       if (action === "save-case") {
         const reportId = el.dataset.reportId;
-        const status = document.getElementById(`c-status-${reportId}`).value;
+        const status = document.getElementById(`c-status-${reportId}`)?.value || "IN_REVIEW";
         const group_tag = document.getElementById(`c-group-${reportId}`)?.value || "";
-        const assigned_to = document.getElementById(`c-assign-${reportId}`).value;
-        const counselor_note = document.getElementById(`c-note-${reportId}`).value;
+        const assigned_to = document.getElementById(`c-assign-${reportId}`)?.value || "";
+        const counselor_note = document.getElementById(`c-note-${reportId}`)?.value || "";
+        el.disabled = true;
+        setCaseActionStatus(reportId, "Saving...", "info");
         try {
           await apiRequest(`/api/counselor/reports/${reportId}`, {
             method: "PATCH",
             headers: { "x-counselor-password": counselorPassword },
             body: JSON.stringify({ status, group_tag, assigned_to, counselor_note })
           });
+          setCaseActionStatus(reportId, `Saved (${status})`, "success");
           showAlert(`Updated case #${reportId} to ${status}.`, "success");
           await loadCounselorDashboard();
         } catch (err) {
+          setCaseActionStatus(reportId, err.message, "error");
           showAlert(err.message, "error");
+        } finally {
+          el.disabled = false;
         }
         return;
       }
 
       if (action === "quick-hold") {
         const reportId = el.dataset.reportId;
-        const nextStatus = el.dataset.nextStatus;
-        const group_tag = document.getElementById(`c-group-${reportId}`)?.value || "";
+        const currentlyHeld = el.dataset.isHeld === "true";
+        const nextStatus = currentlyHeld ? "IN_REVIEW" : "ON_HOLD";
+        const groupInput = document.getElementById(`c-group-${reportId}`);
+        let group_tag = (groupInput?.value || "").trim();
+        if (!currentlyHeld && !group_tag) {
+          group_tag = "HOLD-SIMILAR";
+          if (groupInput) groupInput.value = group_tag;
+        } else if (currentlyHeld && group_tag === "HOLD-SIMILAR") {
+          group_tag = "";
+          if (groupInput) groupInput.value = "";
+        }
         const assigned_to = document.getElementById(`c-assign-${reportId}`)?.value || "";
         const counselor_note = document.getElementById(`c-note-${reportId}`)?.value || "";
+        el.disabled = true;
+        setCaseActionStatus(reportId, currentlyHeld ? "Releasing hold..." : "Putting on hold...", "info");
         try {
           await apiRequest(`/api/counselor/reports/${reportId}`, {
             method: "PATCH",
             headers: { "x-counselor-password": counselorPassword },
             body: JSON.stringify({ status: nextStatus, group_tag, assigned_to, counselor_note })
           });
+          setCaseActionStatus(reportId, currentlyHeld ? "Hold released" : "On hold", "success");
           showAlert(`Case #${reportId} set to ${nextStatus}.`, "success");
           await loadCounselorDashboard();
         } catch (err) {
-          showAlert(err.message, "error");
+          // Fallback if backend DB check constraint still rejects ON_HOLD
+          try {
+            const fallbackStatus = currentlyHeld ? "IN_REVIEW" : "IN_REVIEW";
+            const fallbackTag = currentlyHeld ? group_tag : (group_tag || "ON_HOLD");
+            await apiRequest(`/api/counselor/reports/${reportId}`, {
+              method: "PATCH",
+              headers: { "x-counselor-password": counselorPassword },
+              body: JSON.stringify({ status: fallbackStatus, group_tag: fallbackTag, assigned_to, counselor_note })
+            });
+            setCaseActionStatus(reportId, currentlyHeld ? "Hold cleared" : "Tagged ON_HOLD", "success");
+            showAlert(`Case #${reportId} marked as ${currentlyHeld ? "IN_REVIEW" : "ON_HOLD (group tag)"}.`, "success");
+            await loadCounselorDashboard();
+          } catch (fallbackErr) {
+            setCaseActionStatus(reportId, fallbackErr.message || err.message, "error");
+            showAlert(fallbackErr.message || err.message, "error");
+          }
+        } finally {
+          el.disabled = false;
         }
         return;
       }
@@ -649,6 +702,7 @@
         if (!box || !list) return;
         const willOpen = box.classList.contains("hidden");
         box.classList.toggle("hidden", !willOpen);
+        setCaseActionStatus(reportId, willOpen ? "Chat opened" : "", "info");
         if (willOpen) {
           try {
             const data = await apiRequest(`/api/thread/${encodeURIComponent(caseCode)}`, {
