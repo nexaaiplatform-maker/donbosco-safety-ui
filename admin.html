@@ -725,6 +725,13 @@
         await apiRequest("/api/logs/people/bulk-revoke", {
           method: "POST",
           headers: { "x-director-password": logsPassword },
+          body: JSON.stringify({ token_ids: ids, revoked, reason: "Reviewer bulk token action" })
+        });
+        selectedTokenIds.clear();
+        showAlert(`Bulk ${revoked ? "revoked" : "restored"} ${ids.length} token(s).`, "success");
+        await Promise.all([loadPeople(), loadLogsOverview()]);
+        return;
+      }
       if (action === "open-drawer") {
         openDetailDrawer(Number(el.dataset.reportId));
         return;
