@@ -397,9 +397,9 @@
     async function loadCounselorDashboard() {
       if (!counselorPassword) return;
       const params = new URLSearchParams();
-      const statusVal = document.getElementById("filterStatus").value;
-      const catVal = document.getElementById("filterCategory").value;
-      if (statusVal) params.set("status", statusVal);
+      const statusVal = (document.getElementById("filterStatus").value || "").trim().toUpperCase();
+      const catVal = (document.getElementById("filterCategory").value || "").trim().toUpperCase();
+      if (statusVal && statusVal !== "ON_HOLD") params.set("status", statusVal);
       if (catVal) params.set("category", catVal);
 
       const queryStr = params.toString() ? `?${params.toString()}` : "";
@@ -411,6 +411,13 @@
       const onlyCounseling = Boolean(document.getElementById("filterCounselingOnly")?.checked);
       const searchTerm = (document.getElementById("filterSearch")?.value || "").trim().toLowerCase();
       const list = (data.reports || []).filter((r) => {
+        const st = String(r.status || "").trim().toUpperCase();
+        const tag = String(r.group_tag || "").trim().toUpperCase();
+        const isHeld = st === "ON_HOLD" || tag === "ON_HOLD" || tag.startsWith("HOLD");
+
+        if (statusVal === "ON_HOLD" && !isHeld) return false;
+        if (statusVal && statusVal !== "ON_HOLD" && st !== statusVal) return false;
+        if (catVal && String(r.category || "").trim().toUpperCase() !== catVal) return false;
         if (onlyCounseling && !(Boolean(r.needs_counseling) || r.category === "HELP")) return false;
         if (searchTerm) {
           const hay = `${r.case_code} ${r.category} ${r.linked_grade_section || ""} ${r.details || ""} ${r.counselor_note || ""} ${r.assigned_to || ""}`.toLowerCase();
