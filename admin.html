@@ -142,17 +142,17 @@
             <button type="button" data-action="export-json" class="px-2.5 py-1.5 rounded-lg bg-blue-950 hover:bg-blue-900 text-white font-semibold cursor-pointer">Export JSON</button>
             <button type="button" data-action="export-csv" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold cursor-pointer">Export CSV</button>
             <button id="runAiAnalysisBtn" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white font-semibold cursor-pointer">AI Analysis</button>
-        <div id="revealedTokenBox" class="hidden rounded-lg bg-amber-50 border border-amber-300 p-3 text-xs font-mono text-amber-950 break-all flex items-start justify-between gap-2">
-          <span id="revealedTokenText" class="flex-1"></span>
-          <button
-            type="button"
-            data-action="copy-revealed-token"
-            title="Copy token"
-            class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded bg-amber-200 hover:bg-amber-300 text-amber-950 font-sans font-semibold text-xs cursor-pointer"
-          >
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-            Copy
-          </button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
+          <input
+            id="querySyntaxInput"
+            type="text"
+            placeholder='Query: role:STUDENT status:NEW urgency:HIGH grade:12A action:REVOKE revoked:true'
+            class="md:col-span-2 rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono"
+          />
+          <input id="dateFromInput" type="date" class="rounded-lg border border-slate-300 px-2.5 py-2 text-xs" />
+          <input id="dateToInput" type="date" class="rounded-lg border border-slate-300 px-2.5 py-2 text-xs" />
         </div>
       </div>
 
@@ -318,7 +318,18 @@
             <tbody id="peopleTableBody" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
-        <div id="revealedTokenBox" class="hidden rounded-lg bg-amber-50 border border-amber-300 p-3 text-xs font-mono text-amber-950 break-all"></div>
+        <div id="revealedTokenBox" class="hidden rounded-lg bg-amber-50 border border-amber-300 p-3 text-xs font-mono text-amber-950 break-all flex items-start justify-between gap-2">
+          <span id="revealedTokenText" class="flex-1"></span>
+          <button
+            type="button"
+            data-action="copy-revealed-token"
+            title="Copy token"
+            class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded bg-amber-200 hover:bg-amber-300 text-amber-950 font-sans font-semibold text-xs cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            Copy
+          </button>
+        </div>
       </div>
 
       <!-- Recent Reports Metadata -->
@@ -942,12 +953,18 @@
         const statusBadge = p.is_revoked
           ? `<span class="px-2 py-0.5 rounded bg-red-100 text-red-900 font-semibold">REVOKED</span>`
           : `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-semibold">ACTIVE</span>`;
+        const copyIconSvg = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
         return `
           <tr>
             <td class="py-2 px-3"><input type="checkbox" data-action="select-person" data-person-id="${escapeHtml(p.id)}" ${checked} class="rounded border-slate-300" /></td>
-            <td class="py-2 px-3 font-semibold">${escapeHtml(p.full_name)}</td>
-            <td class="py-2 px-3">${escapeHtml(p.role)} • ${escapeHtml(p.grade_section || "—")}</td>
-            <td class="py-2 px-3 font-mono text-[11px]">${escapeHtml(p.token_preview || (p.token_hash || "").slice(0, 12))}</td>
+            <td class="py-2 px-3 font-semibold whitespace-nowrap">
+              <div class="flex items-center gap-1.5">
+                <span>${escapeHtml(p.full_name)}</span>
+                ${p.encrypted_token ? `<button type="button" data-action="copy-person-token" data-person-id="${escapeHtml(p.id)}" title="Copy ${escapeHtml(p.full_name)}'s token" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-900 text-[10px] font-semibold cursor-pointer">${copyIconSvg}Copy</button>` : ""}
+              </div>
+            </td>
+            <td class="py-2 px-3 whitespace-nowrap">${escapeHtml(p.role)} • ${escapeHtml(p.grade_section || "—")}</td>
+            <td class="py-2 px-3 font-mono text-[11px] whitespace-nowrap">${escapeHtml(p.token_preview || (p.token_hash || "").slice(0, 12))}</td>
             <td class="py-2 px-3 font-bold">${escapeHtml(p.report_count ?? 0)}</td>
             <td class="py-2 px-3">${statusBadge}</td>
             <td class="py-2 px-3 text-right space-x-1 whitespace-nowrap">
@@ -1020,6 +1037,23 @@
           txt.textContent = `${p.full_name}: ${p.encrypted_token}`;
           box.dataset.token = p.encrypted_token;
           box.classList.remove("hidden");
+        }
+        return;
+      }
+      if (action === "copy-person-token") {
+        const p = peopleCache[el.dataset.personId];
+        if (p && p.encrypted_token) {
+          copyToClipboard(p.encrypted_token, `${p.full_name}'s token`);
+        }
+        return;
+      }
+      if (action === "use-person-token") {
+        const p = peopleCache[el.dataset.personId];
+        const testerInput = document.getElementById("testerTokenInput");
+        if (p && testerInput) {
+          testerInput.value = p.encrypted_token || p.full_name;
+          testerInput.scrollIntoView({ behavior: "smooth", block: "center" });
+          showAlert(`Loaded ${p.full_name} into Reviewer Tester.`, "info");
         }
         return;
       }
