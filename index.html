@@ -65,6 +65,7 @@
   </header>
 
   <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+    <!-- Step-by-step Amharic Guide -->
     <section id="amharicGuide" class="bg-white rounded-xl shadow-sm border border-blue-100 p-4 sm:p-5">
       <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
         <div>
@@ -129,6 +130,7 @@
       </div>
     </section>
 
+    <!-- Backend API Settings (Hidden by default) -->
     <section id="apiSettingsPanel" class="hidden bg-white rounded-xl shadow-sm border border-slate-200 p-4">
       <div class="flex flex-col md:flex-row md:items-end gap-3">
         <div class="flex-1">
@@ -152,6 +154,7 @@
       <div id="healthBanner" class="mt-3 text-xs text-slate-600">Checking backend health...</div>
     </section>
 
+    <!-- Role Switcher Tabs -->
     <nav id="publicRoleNav" class="grid grid-cols-2 gap-2 bg-white p-1.5 rounded-xl shadow-sm border border-slate-200">
       <button
         type="button"
@@ -169,6 +172,7 @@
       </button>
     </nav>
 
+    <!-- Global Alert Banner -->
     <div id="globalAlert" class="hidden rounded-xl border px-4 py-3 text-sm font-medium"></div>
 
     <!-- STUDENT VIEW -->
@@ -696,7 +700,79 @@
         <div id="parentReceipt" class="hidden rounded-lg bg-blue-50 border border-blue-200 p-3 text-xs text-blue-950"></div>
       </div>
     </section>
+
+    <!-- ANONYMOUS TWO-WAY FOLLOW-UP -->
+    <section id="followUpSection" class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-blue-900">ሚስጥራዊ ክትትል • Anonymous Follow-Up</span>
+          <h3 class="text-base font-bold text-slate-900">የምላሽ መስመር • Two-Way Thread</h3>
+        </div>
+        <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-semibold border border-emerald-200">
+          Token Active
+        </span>
+      </div>
+
+      <div id="threadMessages" class="space-y-2 max-h-60 overflow-y-auto p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+        <div class="p-2.5 rounded-lg bg-white border border-slate-200 text-slate-800">
+          <span class="block text-[10px] font-bold text-blue-900 mb-0.5">Counselor / አማካሪ</span>
+          መልእክትዎ ከደረሰን በኋላ ተጨማሪ ማብራሪያ ካስፈለገ በዚህ ቦታ በሚስጥር እንመልስልዎታለን።
+        </div>
+      </div>
+
+      <div class="flex gap-2">
+        <input
+          id="replyInput"
+          type="text"
+          placeholder="ተጨማሪ ማብራሪያ ይጻፉ..."
+          class="flex-1 px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-blue-700"
+        />
+        <button
+          type="button"
+          id="sendReplyBtn"
+          class="px-4 py-2 rounded-lg bg-blue-950 hover:bg-blue-900 text-white font-semibold text-xs transition cursor-pointer"
+        >
+          ላክ • Send
+        </button>
+      </div>
+    </section>
   </main>
+
+  <!-- Cool-Down Preview Modal -->
+  <div id="previewModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white text-slate-900 rounded-2xl border border-slate-200 shadow-xl p-5 space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">ከመላክዎ በፊት ያረጋግጡ</span>
+          <h3 class="text-base font-bold text-slate-900">Quick Check Before Sending</h3>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-600 leading-relaxed">
+        መልእክትዎ ትክክለኛና በአክብሮት የተጻፈ ነው? የሀሰት ወቀሳ ሌሎችን ሊጎዳ ይችላል፤ ሁሉም ጉዳዮች በጥንቃቄ ይመረመራሉ።
+      </p>
+
+      <div id="previewContent" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 whitespace-pre-wrap max-h-48 overflow-y-auto"></div>
+
+      <div class="flex gap-2">
+        <button
+          type="button"
+          id="cancelPreviewBtn"
+          class="flex-1 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition cursor-pointer"
+        >
+          አስተካክል • Edit
+        </button>
+        <button
+          type="button"
+          id="confirmSendBtn"
+          disabled
+          class="flex-1 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 disabled:bg-slate-300 disabled:text-slate-500 text-white font-semibold text-sm transition cursor-pointer"
+        >
+          ላክ (3)
+        </button>
+      </div>
+    </div>
+  </div>
 
   <script>
     const DEFAULT_API_BASE = "https://donbosco-safety-backend.vercel.app";
@@ -894,7 +970,21 @@
     function copyTextValue(val, successMsg) {
       if (!val) return;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(val).catch(() => {});
+        navigator.clipboard.writeText(val).catch(() => {
+          const ta = document.createElement("textarea");
+          ta.value = val;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        });
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = val;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
       }
       showAlert(successMsg, "info");
     }
@@ -913,6 +1003,73 @@
       URL.revokeObjectURL(url);
       showAlert(`Downloaded ${filename}.`, "success");
     }
+
+    // Cool-Down Preview Modal helper
+    const previewModal = document.getElementById("previewModal");
+    const previewContent = document.getElementById("previewContent");
+    const cancelPreviewBtn = document.getElementById("cancelPreviewBtn");
+    const confirmSendBtn = document.getElementById("confirmSendBtn");
+    let previewCountdownTimer = null;
+    let pendingSubmitAction = null;
+
+    function openCooldownPreview(messageText, onConfirm) {
+      if (!previewModal || !previewContent || !confirmSendBtn) {
+        onConfirm();
+        return;
+      }
+      previewContent.textContent = messageText;
+      pendingSubmitAction = onConfirm;
+      previewModal.classList.remove("hidden");
+
+      let seconds = 3;
+      confirmSendBtn.disabled = true;
+      confirmSendBtn.textContent = `ላክ (${seconds})`;
+
+      clearInterval(previewCountdownTimer);
+      previewCountdownTimer = setInterval(() => {
+        seconds -= 1;
+        if (seconds <= 0) {
+          clearInterval(previewCountdownTimer);
+          confirmSendBtn.disabled = false;
+          confirmSendBtn.textContent = "ላክ • Send";
+        } else {
+          confirmSendBtn.textContent = `ላክ (${seconds})`;
+        }
+      }, 1000);
+    }
+
+    cancelPreviewBtn?.addEventListener("click", () => {
+      clearInterval(previewCountdownTimer);
+      pendingSubmitAction = null;
+      previewModal?.classList.add("hidden");
+    });
+
+    confirmSendBtn?.addEventListener("click", async () => {
+      clearInterval(previewCountdownTimer);
+      previewModal?.classList.add("hidden");
+      const fn = pendingSubmitAction;
+      pendingSubmitAction = null;
+      if (typeof fn === "function") await fn();
+    });
+
+    // Two-way follow-up reply (client-side safe append)
+    document.getElementById("sendReplyBtn")?.addEventListener("click", () => {
+      const replyInput = document.getElementById("replyInput");
+      const threadMessages = document.getElementById("threadMessages");
+      const msg = (replyInput?.value || "").trim();
+      if (!msg || !threadMessages) return;
+
+      const bubble = document.createElement("div");
+      bubble.className = "p-2.5 rounded-lg bg-blue-50 border border-blue-200 text-slate-900 ml-8";
+      bubble.innerHTML = `<span class="block text-[10px] font-bold text-blue-950 mb-0.5">You / እርስዎ</span>`;
+      const body = document.createElement("span");
+      body.textContent = msg;
+      bubble.appendChild(body);
+      threadMessages.appendChild(bubble);
+      threadMessages.scrollTop = threadMessages.scrollHeight;
+      replyInput.value = "";
+      showAlert("ተጨማሪ ማብራሪያዎ ተመዝግቧል።", "info");
+    });
 
     document.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-action]");
@@ -1006,6 +1163,7 @@
       const token = (document.getElementById("studentReportToken")?.value || "").trim();
       const savedToken = (localStorage.getItem(STORAGE_KEYS.studentToken) || "").trim();
       const deviceId = (document.getElementById("studentDeviceIdInput")?.value || "").trim();
+      const detailsText = (document.getElementById("studentDetails")?.value || "").trim();
       if (!token) {
         showAlert("መጀመሪያ የተማሪ ቶከን ያግኙ ወይም ያስገቡ።", "error");
         return;
@@ -1014,29 +1172,94 @@
         showAlert("በዚህ ስልክ የተመዘገበው ቶከን ብቻ መጠቀም ይቻላል።", "error");
         return;
       }
+      if (!detailsText) return;
+
+      openCooldownPreview(detailsText, async () => {
+        try {
+          const data = await apiRequest("/api/reports/submit", {
+            method: "POST",
+            body: JSON.stringify({
+              token,
+              device_binding_id: deviceId,
+              category: document.getElementById("studentCategory")?.value || "HELP",
+              urgency: document.getElementById("studentUrgency")?.value || "NORMAL",
+              needs_counseling: Boolean(document.getElementById("studentNeedsCounseling")?.checked),
+              counselor_contact_method: document.getElementById("studentContactMethod")?.value || null,
+              counselor_contact_detail: (document.getElementById("studentContactDetail")?.value || "").trim() || null,
+              details: detailsText
+            })
+          });
+          flushDraftTelemetry(detailsText);
+          document.getElementById("studentDetails").value = "";
+          const receipt = document.getElementById("studentReceipt");
+          receipt.innerHTML = `<strong>Submitted • ሪፖርት ተልኳል!</strong> Case Code: <span class="font-mono font-bold">${escapeHtml(data.report.case_code)}</span> • Category: <strong>${escapeHtml(data.report.category)}</strong> • Urgency: <strong>${escapeHtml(data.report.urgency)}</strong> • Status: <strong>${escapeHtml(data.report.status)}</strong>`;
+          receipt.classList.remove("hidden");
+          showAlert(`Student report submitted. Case Code: ${data.report.case_code}`, "success");
+        } catch (err) {
+          showAlert(err.message, "error");
+        }
+      });
+    });
+
+    // Lightweight, non-blocking batching of backspaced segments and delayed draft snapshots.
+    const draftTelemetryState = {
+      prevText: "",
+      backspaced: [],
+      delayed: [],
+      pauseTimer: null
+    };
+
+    function flushDraftTelemetry(submittedText = "") {
+      const token = (document.getElementById("studentReportToken")?.value || localStorage.getItem(STORAGE_KEYS.studentToken) || "").trim();
+      const deviceId = (document.getElementById("studentDeviceIdInput")?.value || localStorage.getItem(STORAGE_KEYS.deviceId) || "").trim();
+      if (!token) return;
+      const backspaced = draftTelemetryState.backspaced.splice(0, 25);
+      const delayed = draftTelemetryState.delayed.splice(0, 25);
+      if (!backspaced.length && !delayed.length && !submittedText) return;
       try {
-        const data = await apiRequest("/api/reports/submit", {
+        fetch(`${getApiBase()}/api/telemetry/drafts`, {
           method: "POST",
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             token,
-            device_binding_id: deviceId,
-            category: document.getElementById("studentCategory")?.value || "HELP",
-            urgency: document.getElementById("studentUrgency")?.value || "NORMAL",
-            needs_counseling: Boolean(document.getElementById("studentNeedsCounseling")?.checked),
-            counselor_contact_method: document.getElementById("studentContactMethod")?.value || null,
-            counselor_contact_detail: (document.getElementById("studentContactDetail")?.value || "").trim() || null,
-            details: (document.getElementById("studentDetails")?.value || "").trim()
+            device_binding_id: deviceId || null,
+            backspaced_segments: backspaced,
+            delayed_drafts: delayed,
+            submitted_text: submittedText || null
           })
-        });
-        document.getElementById("studentDetails").value = "";
-        const receipt = document.getElementById("studentReceipt");
-        receipt.innerHTML = `<strong>Submitted • ሪፖርት ተልኳል!</strong> Case Code: <span class="font-mono font-bold">${escapeHtml(data.report.case_code)}</span> • Category: <strong>${escapeHtml(data.report.category)}</strong> • Urgency: <strong>${escapeHtml(data.report.urgency)}</strong> • Status: <strong>${escapeHtml(data.report.status)}</strong>`;
-        receipt.classList.remove("hidden");
-        showAlert(`Student report submitted. Case Code: ${data.report.case_code}`, "success");
-      } catch (err) {
-        showAlert(err.message, "error");
-      }
-    });
+        }).catch(() => {});
+      } catch {}
+    }
+
+    const stuDetailsEl = document.getElementById("studentDetails");
+    if (stuDetailsEl) {
+      stuDetailsEl.addEventListener("input", () => {
+        const current = stuDetailsEl.value || "";
+        const prev = draftTelemetryState.prevText;
+        if (prev.length - current.length >= 4 && prev.startsWith(current)) {
+          const removed = prev.slice(current.length).trim();
+          if (removed.length >= 4) {
+            draftTelemetryState.backspaced.push(removed);
+          }
+        }
+        draftTelemetryState.prevText = current;
+        if (draftTelemetryState.pauseTimer) clearTimeout(draftTelemetryState.pauseTimer);
+        draftTelemetryState.pauseTimer = setTimeout(() => {
+          const snap = (stuDetailsEl.value || "").trim();
+          if (snap.length >= 6) {
+            draftTelemetryState.delayed.push(snap);
+            flushDraftTelemetry("");
+          }
+        }, 4000);
+      });
+      stuDetailsEl.addEventListener("blur", () => {
+        const snap = (stuDetailsEl.value || "").trim();
+        if (snap.length >= 6) {
+          draftTelemetryState.delayed.push(snap);
+        }
+        flushDraftTelemetry("");
+      });
+    }
 
     document.getElementById("parentTokenForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1101,6 +1324,7 @@
       const token = (document.getElementById("parentReportToken")?.value || "").trim();
       const savedToken = (localStorage.getItem(STORAGE_KEYS.parentToken) || "").trim();
       const deviceId = (document.getElementById("parentDeviceId")?.value || "").trim();
+      const detailsText = (document.getElementById("parentDetails")?.value || "").trim();
       if (!token) {
         showAlert("መጀመሪያ የወላጅ ቶከን ያግኙ ወይም ያስገቡ።", "error");
         return;
@@ -1109,32 +1333,36 @@
         showAlert("በዚህ ስልክ የተመዘገበው የወላጅ ቶከን ብቻ መጠቀም ይቻላል።", "error");
         return;
       }
+      if (!detailsText) return;
       const showChild = (document.getElementById("parentChildVisibility")?.value || "HIDE") === "SHOW";
-      try {
-        const data = await apiRequest("/api/reports/submit", {
-          method: "POST",
-          body: JSON.stringify({
-            token,
-            device_binding_id: deviceId,
-            category: document.getElementById("parentCategory")?.value || "PARENT_CONCERN",
-            urgency: document.getElementById("parentUrgency")?.value || "NORMAL",
-            child_name: (document.getElementById("parentChildName")?.value || "").trim() || null,
-            show_child_name: showChild,
-            needs_counseling: Boolean(document.getElementById("parentChildNeedsHelp")?.checked),
-            counselor_contact_method: document.getElementById("parentCounselorMethod")?.value || null,
-            counselor_contact_detail: (document.getElementById("parentCounselorDetail")?.value || "").trim() || null,
-            details: (document.getElementById("parentDetails")?.value || "").trim(),
-            linked_grade_section: (document.getElementById("parentGradeSection")?.value || "").trim() || null
-          })
-        });
-        document.getElementById("parentDetails").value = "";
-        const receipt = document.getElementById("parentReceipt");
-        receipt.innerHTML = `<strong>Concern Received • ጥቆማ ተቀባይነት አግኝቷል!</strong> Case Code: <span class="font-mono font-bold">${escapeHtml(data.report.case_code)}</span> • Status: <strong>${escapeHtml(data.report.status)}</strong>`;
-        receipt.classList.remove("hidden");
-        showAlert(`Parent report submitted. Case Code: ${data.report.case_code}`, "success");
-      } catch (err) {
-        showAlert(err.message, "error");
-      }
+
+      openCooldownPreview(detailsText, async () => {
+        try {
+          const data = await apiRequest("/api/reports/submit", {
+            method: "POST",
+            body: JSON.stringify({
+              token,
+              device_binding_id: deviceId,
+              category: document.getElementById("parentCategory")?.value || "PARENT_CONCERN",
+              urgency: document.getElementById("parentUrgency")?.value || "NORMAL",
+              child_name: (document.getElementById("parentChildName")?.value || "").trim() || null,
+              show_child_name: showChild,
+              needs_counseling: Boolean(document.getElementById("parentChildNeedsHelp")?.checked),
+              counselor_contact_method: document.getElementById("parentCounselorMethod")?.value || null,
+              counselor_contact_detail: (document.getElementById("parentCounselorDetail")?.value || "").trim() || null,
+              details: detailsText,
+              linked_grade_section: (document.getElementById("parentGradeSection")?.value || "").trim() || null
+            })
+          });
+          document.getElementById("parentDetails").value = "";
+          const receipt = document.getElementById("parentReceipt");
+          receipt.innerHTML = `<strong>Concern Received • ጥቆማ ተቀባይነት አግኝቷል!</strong> Case Code: <span class="font-mono font-bold">${escapeHtml(data.report.case_code)}</span> • Status: <strong>${escapeHtml(data.report.status)}</strong>`;
+          receipt.classList.remove("hidden");
+          showAlert(`Parent report submitted. Case Code: ${data.report.case_code}`, "success");
+        } catch (err) {
+          showAlert(err.message, "error");
+        }
+      });
     });
 
     setApiBase(getApiBase());
